@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../base/base_state.dart';
 import '../../di/injection.dart';
 import '../../utils/export_utils.dart';
+import '../../widgets/bottom_sheets/base_bottom_sheet.dart';
 import '../../widgets/widgets_export.dart';
-import 'component/add_story_bottomsheet.dart';
 import 'cubit/home_cubit.dart';
 import 'item_story.dart';
 
@@ -86,29 +86,24 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () {},
-      //   child: const Icon(Icons.add),
-      // ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => showBottomSheet(context),
+        child: const Icon(Icons.add),
+      ),
     );
   }
 
   void showBottomSheet(BuildContext context) {
-    showModalBottomSheet(
+    BaseBottomSheet.draggable(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return DraggableScrollableSheet(
-          controller: _controller,
-          initialChildSize: 0.5, // Muncul setengah layar (50%)
-          minChildSize: 0.5, // Batas minimal saat ditarik ke bawah
-          maxChildSize: 1.0, // Bisa ditarik sampai full screen (100%)
-          expand: true, // dismissable
-          builder: (context, scrollController) =>
-              AddStoryBottomsheet(_controller, scrollController),
-        );
-      },
+      // title: 'Test',
+      snapSizes: [0.5, 1.0],
+      builder: (context, scrollController) => ListView.builder(
+        itemCount: 30,
+        controller: scrollController,
+        itemBuilder: (context, index) =>
+            ListTile(title: Text('Item ke-${index + 1}')),
+      ),
     );
   }
 }
