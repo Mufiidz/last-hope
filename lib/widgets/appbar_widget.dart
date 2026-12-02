@@ -12,7 +12,6 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final double height;
   final double blurSigma;
   final bool showBackButton;
-  final List<Widget>? actions;
   final Widget? leading;
   final Widget? trailing;
   final VoidCallback? onBackPressed;
@@ -23,7 +22,6 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.trailing,
     this.actionsPadding,
     this.onBackPressed,
-    this.actions,
     this.leading,
     super.key,
     this.title = kEmptyString,

@@ -13,5 +13,12 @@ class IconButtonWidget extends IconButton {
     required this.iconData,
     required super.onPressed,
     super.key,
-  }) : super.filled(icon: Icon(iconData));
+    Color? backgroundColor,
+    super.color,
+  }) : super.filled(
+         icon: Icon(iconData),
+         style: backgroundColor != null
+             ? IconButton.styleFrom(backgroundColor: backgroundColor)
+             : null,
+       );
 }

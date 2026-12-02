@@ -6,6 +6,7 @@ import '../../base/base_state.dart';
 import '../../di/injection.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
+import 'component/add_story_bottomsheet.dart';
 import 'cubit/home_cubit.dart';
 import 'item_story.dart';
 
@@ -19,6 +20,8 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeCubit _cubit;
+  final DraggableScrollableController _controller =
+      DraggableScrollableController();
 
   @override
   void initState() {
@@ -31,7 +34,14 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final topOffset = context.mediaQueryPadding.top + kToolbarHeight + 2;
     return Scaffold(
-      appBar: const AppBarWidget(title: 'Ztories'),
+      appBar: AppBarWidget(
+        title: 'Ztories',
+        leading: const Icon(Icons.add, size: 32),
+        trailing: IconButtonWidget.filled(
+          iconData: Icons.add,
+          onPressed: () => showBottomSheet(context),
+        ),
+      ),
       extendBodyBehindAppBar: true,
       body: SizedBox(
         width: context.mediaSize.width,
@@ -76,6 +86,29 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {},
+      //   child: const Icon(Icons.add),
+      // ),
+    );
+  }
+
+  void showBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (context) {
+        return DraggableScrollableSheet(
+          controller: _controller,
+          initialChildSize: 0.5, // Muncul setengah layar (50%)
+          minChildSize: 0.5, // Batas minimal saat ditarik ke bawah
+          maxChildSize: 1.0, // Bisa ditarik sampai full screen (100%)
+          expand: true, // dismissable
+          builder: (context, scrollController) =>
+              AddStoryBottomsheet(_controller, scrollController),
+        );
+      },
     );
   }
 }
