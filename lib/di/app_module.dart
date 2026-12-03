@@ -7,6 +7,7 @@ import '../data/local/app_database.dart';
 import '../data/storage/in_memory_storage.dart';
 import '../data/storage/key_storage.dart';
 import '../data/storage/secure_storage.dart';
+import '../data/storage/shared_pref_storage.dart';
 import '../routes/app_router.dart';
 
 @module
@@ -33,5 +34,6 @@ abstract class AppModule {
   List<BaseStorage> getStorages(
     SecureStorage secureStorage,
     InmemoryStorage inMemoryStorage,
-  ) => [inMemoryStorage, secureStorage];
+    SharedPrefStorage sharedPrefStorage,
+  ) => [inMemoryStorage, sharedPrefStorage, secureStorage];
 }

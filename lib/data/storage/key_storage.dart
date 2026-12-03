@@ -8,4 +8,5 @@ enum GeneralStorageKey(@override final String name) implements BaseStorageKey {
 
 enum SharedPrefKey(@override final String name) implements BaseStorageKey {
   theme('theme'),
+  user('user_data'),
 }
