@@ -9,7 +9,6 @@ import '../../model/request/login_request.dart';
 import '../../routes/app_router.dart';
 import '../../routes/app_router.gr.dart';
 import '../../utils/export_utils.dart';
-import '../../widgets/snackbar_widget.dart';
 import '../../widgets/widgets_export.dart';
 import 'cubit/login_cubit.dart';
 import 'login_field.dart';
