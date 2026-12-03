@@ -19,6 +19,7 @@ class TextFieldWidget extends FormBuilderTextField {
   final String? hint;
   final EdgeInsetsGeometry contentPadding;
   final double? borderRadius;
+  final Widget? counter;
 
   TextFieldWidget(
     this.formField, {
@@ -48,14 +49,16 @@ class TextFieldWidget extends FormBuilderTextField {
     super.textCapitalization,
     super.enableInteractiveSelection,
     super.autofocus,
-    s,
+    this.counter,
+    super.buildCounter,
+    super.onChanged,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
            labelText: label,
            suffixIcon: suffixIcon,
            filled: filled,
-           counter: const Offstage(),
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide.none,
              borderRadius: BorderRadius.circular(borderRadius ?? 12),
@@ -98,6 +101,7 @@ class TextFieldWidget extends FormBuilderTextField {
     super.textCapitalization,
     super.enableInteractiveSelection,
     super.autofocus,
+    this.counter,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
@@ -105,6 +109,7 @@ class TextFieldWidget extends FormBuilderTextField {
            suffixIcon: suffixIcon,
            filled: filled,
            hintText: hint,
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide(
                width: 2,
@@ -178,6 +183,7 @@ class TextFieldWidget extends FormBuilderTextField {
     super.textCapitalization,
     super.enableInteractiveSelection,
     super.autofocus,
+    this.counter,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
@@ -185,6 +191,7 @@ class TextFieldWidget extends FormBuilderTextField {
            suffixIcon: suffixIcon,
            filled: filled,
            hintText: hint,
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide.none,
              borderRadius: BorderRadius.all(

@@ -1,9 +1,10 @@
 import '../env.dart';
+import '../model/request/story_request.dart';
 import '../model/response/story_response.dart';
 import '../model/story.dart';
 import '../model/story_feed.dart';
 
-extension StoryMapper on StoryResponse {
+extension StoryResponseMapper on StoryResponse {
   Story toStory() => Story(
     content: content,
     id: id,
@@ -36,4 +37,16 @@ extension StoryMapper on StoryResponse {
         .toList(),
     createdAt: created,
   );
+}
+
+extension StoryMapper on Story {
+  StoryRequest toNewStory({bool isPublish = false}) =>
+      StoryRequest(id: null, isPublish: isPublish, content: content);
+  StoryRequest toUpdateStory({bool isPublish = false, String? newContent}) =>
+      StoryRequest(
+        id: id,
+        content: newContent ?? content,
+        isPublish: isPublish,
+        creatorId: creator.id,
+      );
 }
