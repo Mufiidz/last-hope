@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../base/base_storage.dart';
 import '../data/network/endpoint.dart';
 import '../di/injection.dart';
 import '../model/error_bottomsheet_data.dart';
@@ -14,8 +15,9 @@ import 'token/token_storage.dart';
 @singleton
 class SessionInterceptor extends Interceptor {
   final TokenStorage _tokenStorage;
+  final List<BaseStorage> _storages;
 
-  SessionInterceptor(this._tokenStorage);
+  SessionInterceptor(this._tokenStorage, this._storages);
 
   final Set<String> _whitelisted = Set.of({
     '${Endpoint.authUrl}/records',
@@ -56,7 +58,9 @@ class SessionInterceptor extends Interceptor {
   }
 
   void _triggerSessionExpired() async {
-    await _tokenStorage.removeAccessToken();
+    final futures = [for (final storage in _storages) storage.clear()];
+
+    await Future.wait(futures);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _showSessionBottomSheet();

@@ -8,7 +8,6 @@ import '../../utils/string_ext.dart';
 abstract class TokenStorage {
   Future<String> getAccessToken();
   Future<void> setAccessToken(String token);
-  Future<void> removeAccessToken();
 }
 
 @LazySingleton(as: TokenStorage)
@@ -33,10 +32,6 @@ class TokenStorageImpl implements TokenStorage {
     }
     return token.orEmpty();
   }
-
-  @override
-  Future<void> removeAccessToken() =>
-      Future.wait([_secureStorage.remove(_key), _inmemoryStorage.remove(_key)]);
 
   @override
   Future<void> setAccessToken(String token) {

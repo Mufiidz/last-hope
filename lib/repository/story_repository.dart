@@ -2,6 +2,7 @@ import 'package:injectable/injectable.dart';
 
 import '../base/base_exception.dart';
 import '../data/network/story_apiclient.dart';
+import '../data/storage/shared_pref_storage.dart';
 import '../mapper/story_mapper.dart';
 import '../model/request/story_request.dart';
 import '../model/story.dart';
@@ -17,8 +18,9 @@ abstract class StoryRepository {
 @Injectable(as: StoryRepository)
 class StoryRepositoryImpl implements StoryRepository {
   final StoryApiClient _apiClient;
+  final SharedPrefStorage _prefStorage;
 
-  new(this._apiClient);
+  new(this._apiClient, this._prefStorage);
 
   @override
   Future<List<Story>> getStories({int page = 1}) async {
