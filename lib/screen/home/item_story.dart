@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../model/story.dart';
 import '../../utils/export_utils.dart';
-import '../../widgets/avatar_widget.dart';
 import '../../widgets/widgets_export.dart';
 
 class ItemStory extends StatelessWidget {
