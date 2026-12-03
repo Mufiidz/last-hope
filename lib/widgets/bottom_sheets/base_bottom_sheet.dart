@@ -21,6 +21,8 @@ abstract class BaseBottomSheet {
     required String title,
     required SheetContentBuilder builder,
     bool isDismissible = true,
+    Widget? leading,
+    Widget? trailing,
   }) {
     return showModalBottomSheet<T>(
       context: context,
@@ -29,7 +31,12 @@ abstract class BaseBottomSheet {
       backgroundColor: Colors.transparent,
       isDismissible: isDismissible,
       enableDrag: true,
-      builder: (context) => _NormalSheet(title: title, builder: builder),
+      builder: (context) => _NormalSheet(
+        title: title,
+        builder: builder,
+        leading: leading,
+        trailing: trailing,
+      ),
     );
   }
 

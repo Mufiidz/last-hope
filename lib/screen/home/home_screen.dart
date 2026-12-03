@@ -1,11 +1,10 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../base/base_state.dart';
 import '../../di/injection.dart';
 import '../../utils/export_utils.dart';
-import '../../widgets/bottom_sheets/base_bottom_sheet.dart';
 import '../../widgets/widgets_export.dart';
 import '../story/new_story_content.dart';
 import 'cubit/home_cubit.dart';
@@ -21,8 +20,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeCubit _cubit;
-  final DraggableScrollableController _controller =
-      DraggableScrollableController();
 
   @override
   void initState() {
@@ -99,6 +96,16 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       title: 'New Story',
       // snapSizes: [0.5, 1.0],
+      trailing: GestureDetector(
+        onTap: () => context.pop(),
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: context.colorScheme.primary,
+          ),
+          child: Icon(Icons.close, color: context.colorScheme.onPrimary),
+        ),
+      ),
       builder: (context, scrollController) => const NewStoryContent(),
     );
   }

@@ -6,4 +6,7 @@ class Endpoint {
 
   /// Story API Endpoint
   static const String storyUrl = '${Env.baseUrl}/collections/stories';
+
+  /// Attachment API Endpoint
+  static const String attachmentUrl = '${Env.baseUrl}/collections/attachments';
 }

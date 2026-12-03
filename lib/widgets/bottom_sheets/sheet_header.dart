@@ -61,7 +61,7 @@ class _SheetHeader extends StatelessWidget {
                   child: Container(
                     margin: const EdgeInsets.symmetric(vertical: 10),
                     width: 40,
-                    height: 4,
+                    height: 3,
                     decoration: BoxDecoration(
                       color: Colors.grey.shade400,
                       borderRadius: BorderRadius.circular(2),
@@ -79,17 +79,24 @@ class _SheetHeader extends StatelessWidget {
                             title!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.textTheme.headlineMedium?.copyWith(
-                              fontWeight: FontWeight.w500,
-                              fontSize: context.textTheme.displaySmall?.fontSize
+                            style: context.textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              fontSize: context
+                                  .textTheme
+                                  .headlineSmall
+                                  ?.fontSize
                                   ?.sp(context),
                             ),
                           )
                         : const EmptyWidget(),
-                    trailing ?? const EmptyWidget(),
+                    SizedBox.square(
+                      dimension: 32,
+                      child: trailing ?? const EmptyWidget(),
+                    ),
                   ],
                 ),
               ),
+              Divider(thickness: 2, color: Colors.grey.shade200),
             ],
           ),
         ],

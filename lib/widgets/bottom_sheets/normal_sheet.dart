@@ -3,7 +3,14 @@ part of 'base_bottom_sheet.dart';
 class _NormalSheet extends StatelessWidget {
   final String title;
   final SheetContentBuilder builder;
-  const new({required this.title, required this.builder});
+  final Widget? trailing;
+  final Widget? leading;
+  const new({
+    required this.builder,
+    this.title = kEmptyString,
+    this.trailing,
+    this.leading,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +26,12 @@ class _NormalSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _SheetHeader(title: title, showHandle: true),
+            _SheetHeader(
+              title: title,
+              showHandle: true,
+              leading: leading,
+              trailing: trailing,
+            ),
             Flexible(child: builder(context, null)),
           ],
         ),
