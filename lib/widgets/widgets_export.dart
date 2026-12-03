@@ -1,5 +1,7 @@
 export 'appbar_widget.dart';
+export 'avatar_widget.dart';
 export 'bloc_effect.dart';
+export 'bottom_sheets/base_bottom_sheet.dart';
 export 'button.dart';
 export 'carosel_images.dart';
 export 'empty_widget.dart';

@@ -26,7 +26,9 @@ class _SheetHeader extends StatelessWidget {
       height: kToolbarHeight + 16,
       child: Stack(
         children: [
-          if (title != null && title?.isNotEmpty == true)
+          if ((title != null && title?.isNotEmpty == true) ||
+              leading != null ||
+              trailing != null)
             Positioned.fill(
               child: ClipRect(
                 child: BackdropFilter(
@@ -77,7 +79,7 @@ class _SheetHeader extends StatelessWidget {
                             title!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: context.textTheme.displaySmall?.copyWith(
+                            style: context.textTheme.headlineMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               fontSize: context.textTheme.displaySmall?.fontSize
                                   ?.sp(context),

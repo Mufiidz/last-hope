@@ -7,6 +7,7 @@ import '../../di/injection.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/bottom_sheets/base_bottom_sheet.dart';
 import '../../widgets/widgets_export.dart';
+import '../story/new_story_content.dart';
 import 'cubit/home_cubit.dart';
 import 'item_story.dart';
 
@@ -94,16 +95,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void showBottomSheet(BuildContext context) {
-    BaseBottomSheet.draggable(
+    BaseBottomSheet.show(
       context: context,
-      // title: 'Test',
-      snapSizes: [0.5, 1.0],
-      builder: (context, scrollController) => ListView.builder(
-        itemCount: 30,
-        controller: scrollController,
-        itemBuilder: (context, index) =>
-            ListTile(title: Text('Item ke-${index + 1}')),
-      ),
+      title: 'New Story',
+      // snapSizes: [0.5, 1.0],
+      builder: (context, scrollController) => const NewStoryContent(),
     );
   }
 }

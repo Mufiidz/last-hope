@@ -47,12 +47,15 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
+    s,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
            labelText: label,
            suffixIcon: suffixIcon,
            filled: filled,
+           counter: const Offstage(),
            border: OutlineInputBorder(
              borderSide: BorderSide.none,
              borderRadius: BorderRadius.circular(borderRadius ?? 12),
@@ -94,6 +97,7 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
@@ -173,6 +177,7 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
