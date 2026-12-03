@@ -28,7 +28,7 @@ abstract class BaseBottomSheet {
       useSafeArea: false,
       backgroundColor: Colors.transparent,
       isDismissible: isDismissible,
-      enableDrag: false,
+      enableDrag: true,
       builder: (context) => _NormalSheet(title: title, builder: builder),
     );
   }

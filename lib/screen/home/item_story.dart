@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../model/story.dart';
 import '../../utils/export_utils.dart';
+import '../../widgets/avatar_widget.dart';
 import '../../widgets/widgets_export.dart';
 
 class ItemStory extends StatelessWidget {
@@ -12,7 +13,6 @@ class ItemStory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const avatarSize = 42.0;
     return GestureDetector(
       onTap: onClick,
       child: Column(
@@ -25,16 +25,8 @@ class ItemStory extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-
               children: [
-                Container(
-                  width: avatarSize,
-                  height: avatarSize,
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.black,
-                  ),
-                ),
+                AvatarWidget(size: 42),
                 const Space.horizontal(8),
                 Expanded(
                   child: Column(
@@ -74,7 +66,7 @@ class ItemStory extends StatelessWidget {
           CaroselImages(
             story.attachments,
             margin: const EdgeInsetsGeometry.only(
-              left: (avatarSize + 8 + 8),
+              left: (42 + 8 + 8),
               right: 32,
             ),
           ),

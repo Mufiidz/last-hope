@@ -3,7 +3,7 @@ part of 'base_bottom_sheet.dart';
 class _NormalSheet extends StatelessWidget {
   final String title;
   final SheetContentBuilder builder;
-  const new({required this.title, required this.builder, super.key});
+  const new({required this.title, required this.builder});
 
   @override
   Widget build(BuildContext context) {
@@ -15,11 +15,11 @@ class _NormalSheet extends StatelessWidget {
           color: context.colorScheme.surface,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        padding: EdgeInsets.only(bottom: context.mediaQueryPadding.bottom),
+        padding: EdgeInsets.only(bottom: context.mediaQueryViewInsets.bottom),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _SheetHeader(title: title, showHandle: false),
+            _SheetHeader(title: title, showHandle: true),
             Flexible(child: builder(context, null)),
           ],
         ),
