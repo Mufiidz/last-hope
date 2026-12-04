@@ -7,7 +7,7 @@ import '../model/story_feed.dart';
 extension StoryResponseMapper on StoryResponse {
   Story toStory() => Story(
     content: content,
-    id: id,
+    id: getId(),
     // creator: CreatorStory(
     //   id: creatorId,
     //   username: expand?.creator.username ?? kEmptyString,

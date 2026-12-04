@@ -19,8 +19,8 @@ class NewStoryCubit extends BaseCubit<NewStoryState, NewStoryEffect> {
     final result = await _postStoryUsecase.safeExecute(story);
 
     final newState = result.when(
-      success: (value) => state,
-      error: (error) => state,
+      success: (value) => state.copyWith(statusState: .success),
+      error: (error) => state.copyWith(message: error.message, statusState: .failure),
     );
     emit(newState);
   }

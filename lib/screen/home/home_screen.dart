@@ -91,8 +91,8 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  void showBottomSheet(BuildContext context) {
-    BaseBottomSheet.show(
+  void showBottomSheet(BuildContext context) async {
+    final result = await BaseBottomSheet.show<bool>(
       context: context,
       title: 'New Story',
       // snapSizes: [0.5, 1.0],
@@ -108,5 +108,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       builder: (context, scrollController) => const NewStoryContent(),
     );
+
+    AppLogger.debug('New Stories Result: $result');
   }
 }

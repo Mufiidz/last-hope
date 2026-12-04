@@ -24,7 +24,7 @@ class SharedPrefStorage implements BaseStorage {
     return _sharedPreferences.setString(key.name, encodedData);
   }
 
-  Future<T?> getObject<T>(BaseStorageKey key) async {
+  T? getObject<T>(BaseStorageKey key) {
     final jsonData = _sharedPreferences.getString(key.name);
     if (jsonData == null) return null;
     return MapperContainer.globals.fromJson<T>(jsonData);

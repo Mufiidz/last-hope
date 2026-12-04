@@ -25,10 +25,10 @@ class HomeCubit extends BaseCubit<HomeState, HomeEffect> {
         stories: value,
       ),
       error: (error) => state.copyWith(
-        statusStateScreen: StatusStateScreen.idle,
-        stories: List.generate(20, (e) => Story(content: 'Content yang ke-$e')),
-        // statusStateScreen: StatusStateScreen.failure,
-        // message: error.message,
+        // statusStateScreen: StatusStateScreen.idle,
+        // stories: List.generate(20, (e) => Story(content: 'Content yang ke-$e')),
+        statusStateScreen: StatusStateScreen.failure,
+        message: error.message,
       ),
     );
 
