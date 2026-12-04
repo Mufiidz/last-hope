@@ -2,12 +2,15 @@ import 'package:injectable/injectable.dart';
 
 import '../base/base_exception.dart';
 import '../data/network/apiclient_name.dart';
+import '../data/storage/key_storage.dart';
 import '../data/storage/shared_pref_storage.dart';
 import '../mapper/story_mapper.dart';
 import '../model/request/story_request.dart';
 import '../model/response/story_response.dart';
 import '../model/story.dart';
+import '../model/user.dart';
 import '../network/api_query_builder.dart';
+import '../utils/export_utils.dart';
 
 abstract class StoryRepository {
   Future<List<Story>> getStories({int page});
@@ -52,9 +55,17 @@ class StoryRepositoryImpl implements StoryRepository {
 
   @override
   Future<Story> postStory(StoryRequest body) async {
-    // TODO: Get USER ID
-    final currentUId = "";
-    body = body.copyWith(creatorId: currentUId);
+    final user = _prefStorage.getObject<User>(SharedPrefKey.user);
+    final currentUId = user?.id;
+
+    AppLogger.debug(currentUId, tag: 'User Id');
+
+    if (currentUId.isNullOrEmpty()) {
+      throw ErrorException('User Id cant be empty');
+    }
+
+    body = body.copyWith(creatorId: currentUId, id: null);
+    AppLogger.debug(body, tag: 'body');
     final response = await _apiClient.create(body);
     final story = response.toStory();
     return story;
@@ -62,7 +73,7 @@ class StoryRepositoryImpl implements StoryRepository {
 
   @override
   Future<Story> updateStory(StoryRequest body) async {
-    final id = body.id;
+    final id = body.getId();
     if (id.isEmpty) throw ErrorException('Id cant be empty');
     final response = await _apiClient.update(id, body);
     final story = response.toStory();
