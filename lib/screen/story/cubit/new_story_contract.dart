@@ -2,7 +2,8 @@ part of 'new_story_cubit.dart';
 
 @MappableClass()
 class NewStoryState extends BaseState with NewStoryStateMappable {
-  new({super.message, super.statusState});
+  final List<PickedFileItem> pickedFiles;
+  new({this.pickedFiles = const [], super.message, super.statusState});
 }
 
 sealed class NewStoryEffect implements BaseEffect {}

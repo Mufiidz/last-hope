@@ -1,3 +1,4 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -36,4 +37,7 @@ abstract class AppModule {
     InmemoryStorage inMemoryStorage,
     SharedPrefStorage sharedPrefStorage,
   ) => [inMemoryStorage, sharedPrefStorage, secureStorage];
+
+  @lazySingleton
+  FilePickerPlatform getFilePicker() => FilePickerPlatform.instance;
 }

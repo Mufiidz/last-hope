@@ -3,23 +3,24 @@ import 'package:retrofit/retrofit.dart';
 
 import '../../model/request/story_request.dart';
 import '../../model/response/paging_response.dart';
+import '../../model/response/story_response.dart';
 import 'query_param_key.dart';
 
-part 'api_client.g.dart';
+part 'story_apiclient.g.dart';
 
 @RestApi(parser: Parser.DartMappable)
-abstract class ApiClient<REQUEST, RESPONSE> {
-  factory ApiClient(Dio dio, {String baseUrl}) = _ApiClient;
+abstract class StoryApiClient {
+  factory StoryApiClient(Dio dio, {String baseUrl}) = _StoryApiClient;
 
   @POST('/records')
-  Future<RESPONSE> create(
+  Future<StoryResponse> create(
     @Body(nullToAbsent: true) StoryRequest body, {
     @Query(QueryParamKey.expand) String? expand,
     @Query(QueryParamKey.field) String? field,
   });
 
   @GET('/records')
-  Future<PagingResponse<RESPONSE>> getItems({
+  Future<PagingResponse<StoryResponse>> getItems({
     @Query(QueryParamKey.page) int? page,
     @Query(QueryParamKey.perPage) int? perPage,
     @Query(QueryParamKey.sort) String? sort,
@@ -29,16 +30,16 @@ abstract class ApiClient<REQUEST, RESPONSE> {
   });
 
   @GET('/records/{id}')
-  Future<RESPONSE> getItem(
+  Future<StoryResponse> getItem(
     @Path('id') String id, {
     @Query(QueryParamKey.expand) String? expand,
     @Query(QueryParamKey.field) String? field,
   });
 
   @PATCH('records/{id}')
-  Future<RESPONSE> update(
+  Future<StoryResponse> update(
     @Path('id') String id,
-    @Body() REQUEST body, {
+    @Body() StoryRequest body, {
     @Query(QueryParamKey.expand) String? expand,
     @Query(QueryParamKey.field) String? field,
   });
