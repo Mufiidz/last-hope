@@ -5,6 +5,14 @@ class NewStoryState extends BaseState with NewStoryStateMappable {
   new({super.message, super.statusState});
 }
 
-sealed class NewStoryEffect implements BaseEffect {
-  
+sealed class NewStoryEffect implements BaseEffect {}
+
+class ShowSnackBar extends NewStoryEffect {
+  final String message;
+
+  ShowSnackBar(this.message);
+}
+
+class NavigateHome extends NewStoryEffect {
+  new();
 }

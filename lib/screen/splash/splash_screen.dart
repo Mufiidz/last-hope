@@ -2,7 +2,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../di/injection.dart';
-import '../../routes/app_router.gr.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/bloc_effect.dart';
 import 'cubit/splash_screen_cubit.dart';
@@ -18,7 +17,7 @@ class SplashScreen extends StatelessWidget {
         getIt<SplashScreenCubit>(),
         sideEffect: (context, effect) => switch (effect) {
           NavigateScreen(:final route) => context.router.replace(
-            NamedRoute(const HomeRoute().routeName),
+            NamedRoute(route),
           ),
         },
         child: SizedBox(

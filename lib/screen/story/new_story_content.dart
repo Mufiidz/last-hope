@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,97 +38,121 @@ class _NewStoryContentState extends State<NewStoryContent> {
           previous.statusState != current.statusState,
       listener: (context, state) {
         _loadingDialog.show(context, state.isLoading);
+
+        if (state.isSuccess) {
+          context.pop(true);
+        }
+
+        if (state.isError && state.message != null) {
+          AppLogger.error(state.message);
+          // context.pop(false);
+          // context.showSnackBar(
+          //   SnackBarWidget.byState(
+          //     context,
+          //     message: state.message.orEmpty(),
+          //     state: .error,
+          //   ),
+          // );
+        }
       },
-      child: SingleChildScrollView(
-        child: Container(
-          // height: context.mediaSize.height / 3,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 8,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          mainAxisSize: .min,
+          children: [
+            SingleChildScrollView(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  AvatarWidget(),
-                  Expanded(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'widget.username',
-                          style: context.textTheme.bodyLarge?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        FormWidget(
-                          _formKey,
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 8,
+                    children: [
+                      AvatarWidget(),
+                      Expanded(
+                        child: Column(
                           mainAxisSize: MainAxisSize.min,
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            TextFieldWidget(
-                              NewStoryField.content,
-                              autofocus: true,
-                              maxLines: null,
-                              textCapitalization: TextCapitalization.sentences,
-                              keyboardType: TextInputType.twitter,
-                              hint: 'Write a story here...',
-                              contentPadding: EdgeInsets.zero,
-                              onChanged: (value) => setState(() {
-                                _contentLength = value?.length ?? 0;
-                              }),
-                              buildCounter:
-                                  (
-                                    context, {
-                                    required currentLength,
-                                    required isFocused,
-                                    required maxLength,
-                                  }) => switch (currentLength) {
-                                    final _
-                                        when currentLength >= 450 &&
-                                            currentLength <= 500 =>
-                                      Text('$currentLength/500'),
-                                    final _ when currentLength > 500 => Text(
-                                      '$currentLength/500',
-                                      style: TextStyle(
-                                        color: context.colorScheme.error,
-                                      ),
-                                    ),
-                                    _ => null,
-                                  },
+                            Text(
+                              'widget.username',
+                              style: context.textTheme.bodyLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            FormWidget(
+                              _formKey,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                TextFieldWidget(
+                                  NewStoryField.content,
+                                  autofocus: true,
+                                  maxLines: null,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  keyboardType: TextInputType.twitter,
+                                  hint: 'Write a story here...',
+                                  contentPadding: EdgeInsets.zero,
+                                  onChanged: (value) => setState(() {
+                                    _contentLength = value?.length ?? 0;
+                                  }),
+                                  buildCounter:
+                                      (
+                                        context, {
+                                        required currentLength,
+                                        required isFocused,
+                                        required maxLength,
+                                      }) => switch (currentLength) {
+                                        final _
+                                            when currentLength >= 450 &&
+                                                currentLength <= 500 =>
+                                          Text('$currentLength/500'),
+                                        final _ when currentLength > 500 =>
+                                          Text(
+                                            '$currentLength/500',
+                                            style: TextStyle(
+                                              color: context.colorScheme.error,
+                                            ),
+                                          ),
+                                        _ => null,
+                                      },
+                                ),
+                              ],
+                            ),
+                            Row(
+                              spacing: 16,
+                              children: [
+                                GestureDetector(
+                                  child: const Icon(
+                                    Icons.image_outlined,
+                                    size: 32,
+                                  ),
+                                ),
+                                GestureDetector(child: const Icon(Icons.image)),
+                                GestureDetector(child: const Icon(Icons.image)),
+                                GestureDetector(child: const Icon(Icons.image)),
+                                GestureDetector(child: const Icon(Icons.image)),
+                              ],
                             ),
                           ],
                         ),
-                        Row(
-                          spacing: 16,
-                          children: [
-                            GestureDetector(
-                              child: const Icon(Icons.image_outlined, size: 32),
-                            ),
-                            GestureDetector(child: const Icon(Icons.image)),
-                            GestureDetector(child: const Icon(Icons.image)),
-                            GestureDetector(child: const Icon(Icons.image)),
-                            GestureDetector(child: const Icon(Icons.image)),
-                          ],
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ],
               ),
-              // TODO: Make this appear above keyboard
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                child: Button.adaptive(
-                  text: 'Post',
-                  width: context.mediaSize.width,
-                  isDisabled: _contentLength == 0 || _contentLength > 500,
-                  onPressed: _submitStory,
-                ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Button.adaptive(
+                text: 'Post',
+                width: context.mediaSize.width,
+                isDisabled: _contentLength == 0 || _contentLength > 500,
+                onPressed: _submitStory,
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -139,6 +164,14 @@ class _NewStoryContentState extends State<NewStoryContent> {
 
     final story = StoryMapper.fromMap(formKeyState.value);
     AppLogger.debug(story);
-    // _cubit.submitStory(story);
+    _cubit.submitStory(story);
+  }
+
+  @override
+  void dispose() {
+    _formKey.currentState?.dispose();
+    _cubit.close();
+    AppLogger.info('New Story Screen disposed');
+    super.dispose();
   }
 }

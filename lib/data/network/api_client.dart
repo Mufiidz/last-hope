@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
+import '../../model/request/story_request.dart';
 import '../../model/response/paging_response.dart';
 import 'query_param_key.dart';
 
@@ -12,7 +13,7 @@ abstract class ApiClient<REQUEST, RESPONSE> {
 
   @POST('/records')
   Future<RESPONSE> create(
-    @Body(nullToAbsent: true) REQUEST body, {
+    @Body(nullToAbsent: true) StoryRequest body, {
     @Query(QueryParamKey.expand) String? expand,
     @Query(QueryParamKey.field) String? field,
   });

@@ -7,7 +7,7 @@ import '../utils/export_utils.dart';
 extension StoryResponseMapper on StoryResponse {
   Story toStory() => Story(
     content: content,
-    id: id,
+    id: getId(),
     creator: CreatorStory(
       id: creatorId,
       username: expand?.creator.username ?? kEmptyString,
