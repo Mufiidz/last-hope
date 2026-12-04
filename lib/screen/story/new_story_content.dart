@@ -124,6 +124,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
                               spacing: 16,
                               children: [
                                 GestureDetector(
+                                  onTap: _cubit.pickImage,
                                   child: const Icon(
                                     Icons.image_outlined,
                                     size: 32,
