@@ -3,12 +3,14 @@ import 'package:injectable/injectable.dart';
 
 import '../base/base_export.dart';
 import '../mapper/story_mapper.dart';
+import '../model/param/post_story_param.dart';
+import '../model/request/attachment_request.dart';
 import '../model/story.dart';
 import '../repository/attachment_repository.dart';
 import '../repository/story_repository.dart';
 
 @lazySingleton
-class PostStoryUsecase extends BaseUseCase<Story, Story> {
+class PostStoryUsecase extends BaseUseCase<Story, PostStoryParam> {
   final StoryRepository _storyRepository;
   final AttachmentRepository _attachmentRepository;
 
@@ -16,19 +18,22 @@ class PostStoryUsecase extends BaseUseCase<Story, Story> {
 
   @override
   @protected
-  Future<Story> execute(Story param) async {
-    final attachments = param.attachments;
+  Future<Story> execute(PostStoryParam param) async {
+    final attachments = param.pickedFiles;
     // Post Story
-    final storyBody = param.toNewStory(isPublish: param.attachments.isEmpty);
-    
-    if (attachments.isEmpty) return _storyRepository.postStory(storyBody);
+    final storyBody = param.story.toNewStory(isPublish: attachments.isEmpty);
 
     final newStory = await _storyRepository.postStory(storyBody);
-    final storyId = newStory.id;
+
+    if (attachments.isEmpty) return newStory;
+
     // Post Attachment
-    if (param.attachments.isNotEmpty) {
-      final attachmentResponse = await _attachmentRepository.postAttachment();
-    }
+    final attachmentReq = AttachmentRequest(
+      pickedFiles: attachments,
+      storyId: newStory.id,
+    );
+    await _attachmentRepository.postAttachment(attachmentReq);
+
     // Update Story
     final updateStory = newStory.toUpdateStory(isPublish: true);
     return _storyRepository.updateStory(updateStory);

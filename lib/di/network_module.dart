@@ -5,11 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
-import '../data/network/apiclient_name.dart';
+import '../data/network/attachment_apiclient.dart';
 import '../data/network/auth_apiclient.dart';
 import '../data/network/endpoint.dart';
-import '../model/request/story_request.dart';
-import '../model/response/story_response.dart';
+import '../data/network/story_apiclient.dart';
 import '../network/network_interceptor.dart';
 import '../network/session_interceptor.dart';
 
@@ -54,13 +53,10 @@ abstract class NetworkModule {
       AuthApiClient(dio, baseUrl: Endpoint.authUrl);
 
   @singleton
-  @Named(ApiClientNames.story)
-  StoryApiClient<StoryRequest, StoryResponse> provideStoryApiClient(Dio dio) =>
+  StoryApiClient provideStoryApiClient(Dio dio) =>
       StoryApiClient(dio, baseUrl: Endpoint.storyUrl);
 
   @singleton
-  @Named(ApiClientNames.attachment)
-  AttachmentApiClient<StoryRequest, StoryResponse> provideAttachmentApiClient(
-    Dio dio,
-  ) => AttachmentApiClient(dio, baseUrl: Endpoint.attachmentUrl);
+  AttachmentApiClient provideAttachmentApiClient(Dio dio) =>
+      AttachmentApiClient(dio, baseUrl: Endpoint.attachmentUrl);
 }
