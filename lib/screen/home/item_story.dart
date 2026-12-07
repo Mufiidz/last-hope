@@ -12,6 +12,7 @@ class ItemStory extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const avatarSize = 42.0;
     return GestureDetector(
       onTap: onClick,
       child: Column(
@@ -61,17 +62,16 @@ class ItemStory extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          CaroselImages(
-            story.attachments,
-            margin: const EdgeInsetsGeometry.only(
-              left: (42 + 8 + 8),
-              right: 32,
-            ),
-            height: 230,
-          ),
-          const SizedBox(height: 20),
-        ],
+            CaroselImages(
+              story.attachments,
+              margin: const EdgeInsetsGeometry.only(
+                left: (avatarSize + 8 + 8),
+                right: 32,
+              ),
+            height: 230,),
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }
