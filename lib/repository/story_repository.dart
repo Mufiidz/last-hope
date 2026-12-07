@@ -10,6 +10,7 @@ import '../network/api_query_builder.dart';
 
 abstract class StoryRepository {
   Future<List<Story>> getStories({int page});
+  Future<Story> getStory(String storyId);
   Future<Story> postStory(StoryRequest body);
   Future<Story> updateStory(StoryRequest body);
   Future<void> deleteStory(String id);
@@ -71,5 +72,25 @@ class StoryRepositoryImpl implements StoryRepository {
     } catch (e) {
       rethrow;
     }
+  }
+
+  @override
+  Future<Story> getStory(String storyId) async {
+    final query = ApiQueryBuilder()
+        .expand(['attachments_via_storyId', 'creatorId'])
+        .select([
+          '*',
+          'expand.attachments_via_storyId.content',
+          'expand.attachments_via_storyId.description',
+          'expand.attachments_via_storyId.id',
+          'expand.creatorId.name',
+          'expand.creatorId.username',
+        ]);
+    final response = await _apiClient.getItem(
+      storyId,
+      expand: query.expandParam,
+      field: query.fieldParam,
+    );
+    return response.toStory();
   }
 }

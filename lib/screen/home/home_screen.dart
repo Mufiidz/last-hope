@@ -1,9 +1,10 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../base/base_state.dart';
 import '../../di/injection.dart';
+import '../../routes/app_router.gr.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
 import 'cubit/home_cubit.dart';
@@ -54,7 +55,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 _ when state.stories.isNotEmpty => ListWidget.separated(
                   state.stories,
                   padding: EdgeInsets.only(bottom: 16, top: topOffset),
-                  itemBuilder: (context, item, index) => ItemStory(item),
+                  itemBuilder: (context, item, index) => ItemStory(
+                    item,
+                    onClick: () => context.router.navigate(
+                      DetailStoryRoute(storyId: item.id, story: item),
+                    ),
+                  ),
                   separatorBuilder: (context, index) =>
                       Divider(color: Colors.grey.shade200),
                 ),
