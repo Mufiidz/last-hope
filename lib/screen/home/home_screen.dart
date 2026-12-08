@@ -92,10 +92,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void showBottomSheet(BuildContext context) async {
-    final result = await BaseBottomSheet.show<bool>(
+    final needRefresh = await BaseBottomSheet.show<bool>(
       context: context,
       title: 'New Story',
-      // snapSizes: [0.5, 1.0],
       trailing: GestureDetector(
         onTap: () => context.pop(),
         child: Container(
@@ -109,6 +108,8 @@ class _HomeScreenState extends State<HomeScreen> {
       builder: (context, scrollController) => const NewStoryContent(),
     );
 
-    AppLogger.debug('New Stories Result: $result');
+    if (needRefresh == true) {
+      _cubit.getStories();
+    }
   }
 }

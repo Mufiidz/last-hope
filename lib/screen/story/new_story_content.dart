@@ -1,8 +1,10 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../di/injection.dart';
+import '../../model/picked_file_item.dart';
 import '../../model/story.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
@@ -45,6 +47,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
 
         if (state.isError && state.message != null) {
           AppLogger.error(state.message);
+          _showDialogError(context, state.message);
           // context.pop(false);
           // context.showSnackBar(
           //   SnackBarWidget.byState(
@@ -55,97 +58,115 @@ class _NewStoryContentState extends State<NewStoryContent> {
           // );
         }
       },
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          mainAxisSize: .min,
-          children: [
-            SingleChildScrollView(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                spacing: 8,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 8,
-                    children: [
-                      AvatarWidget(),
-                      Expanded(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'widget.username',
-                              style: context.textTheme.bodyLarge?.copyWith(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            FormWidget(
-                              _formKey,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                TextFieldWidget(
-                                  NewStoryField.content,
-                                  autofocus: true,
-                                  maxLines: null,
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
-                                  keyboardType: TextInputType.twitter,
-                                  hint: 'Write a story here...',
-                                  contentPadding: EdgeInsets.zero,
-                                  onChanged: (value) => setState(() {
-                                    _contentLength = value?.length ?? 0;
-                                  }),
-                                  buildCounter:
-                                      (
-                                        context, {
-                                        required currentLength,
-                                        required isFocused,
-                                        required maxLength,
-                                      }) => switch (currentLength) {
-                                        final _
-                                            when currentLength >= 450 &&
-                                                currentLength <= 500 =>
-                                          Text('$currentLength/500'),
-                                        final _ when currentLength > 500 =>
-                                          Text(
-                                            '$currentLength/500',
-                                            style: TextStyle(
-                                              color: context.colorScheme.error,
-                                            ),
-                                          ),
-                                        _ => null,
-                                      },
-                                ),
-                              ],
-                            ),
-                            Row(
-                              spacing: 16,
-                              children: [
-                                GestureDetector(
-                                  onTap: _cubit.pickImage,
-                                  child: const Icon(
-                                    Icons.image_outlined,
-                                    size: 32,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 8,
+                      children: [
+                        AvatarWidget(),
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left: 3.0),
+                                child: Text(
+                                  'widget.username',
+                                  style: context.textTheme.bodyLarge?.copyWith(
+                                    fontWeight: FontWeight.bold,
                                   ),
                                 ),
-                                GestureDetector(child: const Icon(Icons.image)),
-                                GestureDetector(child: const Icon(Icons.image)),
-                                GestureDetector(child: const Icon(Icons.image)),
-                                GestureDetector(child: const Icon(Icons.image)),
-                              ],
-                            ),
-                          ],
+                              ),
+                              FormWidget(
+                                _formKey,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  TextFieldWidget(
+                                    NewStoryField.content,
+                                    autofocus: true,
+                                    maxLines: null,
+                                    textCapitalization:
+                                        TextCapitalization.sentences,
+                                    keyboardType: TextInputType.twitter,
+                                    hint: 'Write a story here...',
+                                    contentPadding: EdgeInsets.zero,
+                                    onChanged: (value) => setState(() {
+                                      _contentLength = value?.length ?? 0;
+                                    }),
+                                    buildCounter:
+                                        (
+                                          context, {
+                                          required currentLength,
+                                          required isFocused,
+                                          required maxLength,
+                                        }) {
+                                          if (currentLength > 500) {
+                                            return Text(
+                                              '$currentLength/500',
+                                              style: TextStyle(
+                                                color:
+                                                    context.colorScheme.error,
+                                              ),
+                                            );
+                                          }
+                                          if (currentLength >= 450) {
+                                            return Text('$currentLength/500');
+                                          }
+                                          return null;
+                                        },
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
+                  ),
+                  BlocSelector<
+                    NewStoryCubit,
+                    NewStoryState,
+                    List<PickedFileItem>
+                  >(
+                    bloc: _cubit,
+                    selector: (state) => state.pickedFiles,
+                    builder: (context, state) {
+                      final pickedFiles = state.map((e) => e.path).toList();
+                      return CaroselImages(pickedFiles, height: 200);
+                    },
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 64, right: 16),
+                    child: Row(
+                      spacing: 16,
+                      children: [
+                        GestureDetector(
+                          onTap: _cubit.pickImage,
+                          child: const Icon(Icons.image_outlined, size: 32),
+                        ),
+                        // ikon lain
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 16),
+          ),
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
               child: Button.adaptive(
                 text: 'Post',
                 width: context.mediaSize.width,
@@ -153,8 +174,8 @@ class _NewStoryContentState extends State<NewStoryContent> {
                 onPressed: _submitStory,
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -166,6 +187,21 @@ class _NewStoryContentState extends State<NewStoryContent> {
     final story = StoryMapper.fromMap(formKeyState.value);
     AppLogger.debug(story);
     _cubit.submitStory(story);
+  }
+
+  void _showDialogError(BuildContext context, String? message) {
+    if (message == null || message.isBlank()) return;
+
+    showAdaptiveDialog(
+      context: context,
+      builder: (context) => AlertDialog.adaptive(
+        title: const Text('Error Post'),
+        content: Text(message),
+        actions: [
+          TextButton(onPressed: () => context.pop(), child: const Text('OK.')),
+        ],
+      ),
+    );
   }
 
   @override

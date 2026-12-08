@@ -5,7 +5,7 @@ import '../base_data.dart';
 
 part 'story_request.mapper.dart';
 
-@MappableClass()
+@MappableClass(ignoreNull: true, includeTypeId: false)
 class StoryRequest extends BaseData with StoryRequestMappable {
   final String creatorId;
   final bool isPublish;

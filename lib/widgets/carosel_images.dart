@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../model/attachment.dart';
 import 'widgets_export.dart';
 
 class CaroselImages extends StatelessWidget {
-  final List<Attachment> images;
+  final List<String> images;
   final EdgeInsetsGeometry margin;
   final double height;
   const CaroselImages(
@@ -20,7 +19,7 @@ class CaroselImages extends StatelessWidget {
       [] => const EmptyWidget(),
       [var attachment] => Padding(
         padding: margin,
-        child: _image(attachment.content),
+        child: _image(attachment),
       ),
       _ => SizedBox(
         height: height,
@@ -28,7 +27,7 @@ class CaroselImages extends StatelessWidget {
           images,
           scrollDirection: Axis.horizontal,
           padding: margin,
-          itemBuilder: (context, item, index) => _image(item.content),
+          itemBuilder: (context, item, index) => _image(item),
           separatorBuilder: (context, index) => const Space.horizontal(8),
         ),
       ),
@@ -39,7 +38,7 @@ class CaroselImages extends StatelessWidget {
     constraints: BoxConstraints(maxHeight: height),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: Image.network(url, fit: BoxFit.contain),
+      child: ImageWidget(url, fit: .contain),
     ),
   );
 }

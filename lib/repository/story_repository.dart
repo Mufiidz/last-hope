@@ -1,19 +1,20 @@
+import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../base/base_exception.dart';
+import '../data/network/batch_apiclient.dart';
 import '../data/network/story_apiclient.dart';
-import '../data/storage/key_storage.dart';
-import '../data/storage/shared_pref_storage.dart';
 import '../mapper/story_mapper.dart';
+import '../model/request/attachment_request.dart';
+import '../model/request/batch_request.dart';
 import '../model/request/story_request.dart';
 import '../model/story.dart';
-import '../model/user.dart';
 import '../network/api_query_builder.dart';
 import '../utils/export_utils.dart';
 
 abstract class StoryRepository {
   Future<List<Story>> getStories({int page});
-  Future<Story> postStory(StoryRequest body);
+  Future<String> postStory(BatchRequest req);
   Future<Story> updateStory(StoryRequest body);
   Future<void> deleteStory(String id);
 }
@@ -21,9 +22,9 @@ abstract class StoryRepository {
 @Injectable(as: StoryRepository)
 class StoryRepositoryImpl implements StoryRepository {
   final StoryApiClient _apiClient;
-  final SharedPrefStorage _prefStorage;
+  final BatchApiClient _batchApiClient;
 
-  new(this._apiClient, this._prefStorage);
+  new(this._apiClient, this._batchApiClient);
 
   @override
   Future<List<Story>> getStories({int page = 1}) async {
@@ -50,25 +51,69 @@ class StoryRepositoryImpl implements StoryRepository {
   }
 
   @override
-  Future<void> deleteStory(String id) => _apiClient.delete(id);
+  Future<String> postStory(BatchRequest req) async {
+    try {
+      final formData = FormData();
+
+      final body = req.toJson();
+
+      AppLogger.debug(body, tag: 'postStory');
+
+      formData.fields.add(MapEntry('@jsonPayload', body));
+
+      for (var i = 0; i < req.requests.length; i++) {
+        final request = req.requests[i];
+        final body = request.body;
+        if (body is AttachmentRequest) {
+          for (var element in body.pickedFiles) {
+            formData.files.add(
+              MapEntry(
+                'requests.$i.content',
+                await MultipartFile.fromFile(element.path),
+              ),
+            );
+          }
+          // final pathFile = body.pickedFiles.first.path;
+          // formData.files.add(
+          //   MapEntry(
+          //     'requests.$i.content',
+          //     await MultipartFile.fromFile(pathFile),
+          //   ),
+          // );
+        }
+      }
+
+      AppLogger.debug(formData, tag: 'postStory');
+
+      await _batchApiClient.batchWithFile(formData);
+
+      return 'Success upload story';
+    } catch (e) {
+      AppLogger.error(e, error: e);
+      rethrow;
+    }
+  }
 
   @override
-  Future<Story> postStory(StoryRequest body) async {
-    final user = _prefStorage.getObject<User>(SharedPrefKey.user);
-    final currentUId = user?.id;
+  Future<void> deleteStory(String id) => _apiClient.delete(id);
 
-    AppLogger.debug(currentUId, tag: 'User Id');
+  // @override
+  // Future<Story> postStory(StoryRequest body) async {
+  //   final user = _prefStorage.getObject<User>(SharedPrefKey.user);
+  //   final currentUId = user?.id;
 
-    if (currentUId.isNullOrEmpty()) {
-      throw ErrorException('User Id cant be empty');
-    }
+  //   AppLogger.debug(currentUId, tag: 'User Id');
 
-    body = body.copyWith(creatorId: currentUId, id: null);
-    AppLogger.debug(body, tag: 'body');
-    final response = await _apiClient.create(body);
-    final story = response.toStory();
-    return story;
-  }
+  //   if (currentUId.isNullOrEmpty()) {
+  //     throw ErrorException('User Id cant be empty');
+  //   }
+
+  //   body = body.copyWith(creatorId: currentUId, id: null);
+  //   AppLogger.debug(body, tag: 'body');
+  //   final response = await _apiClient.create(body);
+  //   final story = response.toStory();
+  //   return story;
+  // }
 
   @override
   Future<Story> updateStory(StoryRequest body) async {

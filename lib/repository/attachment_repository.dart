@@ -2,9 +2,12 @@ import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
 import '../data/network/attachment_apiclient.dart';
+import '../data/storage/key_storage.dart';
+import '../data/storage/shared_pref_storage.dart';
 import '../mapper/attachment_mapper.dart';
 import '../model/attachment.dart';
 import '../model/request/attachment_request.dart';
+import '../model/user.dart';
 import '../utils/export_utils.dart';
 
 abstract class AttachmentRepository {
@@ -14,13 +17,18 @@ abstract class AttachmentRepository {
 @Injectable(as: AttachmentRepository)
 class AttachmentRepositoryImpl implements AttachmentRepository {
   final AttachmentApiClient _apiClient;
+  final SharedPrefStorage _prefStorage;
 
-  new(this._apiClient);
+  new(this._apiClient, this._prefStorage);
 
   @override
   Future<Attachment> postAttachment(AttachmentRequest request) async {
-    // TODO : Currently only one attachment to posting this for testing purpose
+    final user = _prefStorage.getObject<User>(SharedPrefKey.user);
+    final currentUId = user?.id;
+
     final pickedFile = request.pickedFiles.first;
+    request = request.copyWith(userId: currentUId);
+
     final mapRequest = Map<String, dynamic>.from(request.toMap());
     mapRequest['content'] = await MultipartFile.fromFile(
       pickedFile.path,
