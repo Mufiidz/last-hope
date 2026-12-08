@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:dart_mappable/dart_mappable.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
@@ -35,6 +36,12 @@ abstract class BaseUseCase<T, Param> {
       };
     } on BaseException catch (e) {
       return Result.error(e);
+    } on MapperException catch (e) {
+      AppLogger.error('ErrorBaseUsecase: $e', tag: 'MapperException', error: e);
+      if (kDebugMode) {
+        return Result.error(ErrorException(e.message));
+      }
+      return Result.error(ErrorException('Terjadi Kesalahan'));
     } catch (e) {
       AppLogger.error('ErrorBaseUsecase: $e', tag: 'Baseusecase', error: e);
       return Result.error(ErrorException('Terjadi Kesalahan'));

@@ -8,6 +8,7 @@ export 'empty_widget.dart';
 export 'error_bottom_sheet.dart';
 export 'form_widget.dart';
 export 'icon_button_widget.dart';
+export 'image_widget.dart';
 export 'list_widget.dart';
 export 'loading_dialog.dart';
 export 'snackbar_widget.dart';

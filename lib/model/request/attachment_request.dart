@@ -5,11 +5,13 @@ import '../picked_file_item.dart';
 
 part 'attachment_request.mapper.dart';
 
-@MappableClass()
+@MappableClass(ignoreNull: true, includeTypeId: false)
 class AttachmentRequest extends BaseData with AttachmentRequestMappable {
   @MappableField(hook: _SkipFieldHook())
   final List<PickedFileItem> pickedFiles;
   final String storyId;
+  final String? description;
+  final String? userId;
 
   new({
     required this.storyId,
@@ -17,6 +19,8 @@ class AttachmentRequest extends BaseData with AttachmentRequestMappable {
     super.id,
     super.updated,
     super.created,
+    this.description,
+    this.userId,
   });
 }
 

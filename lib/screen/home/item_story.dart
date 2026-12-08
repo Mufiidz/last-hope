@@ -63,7 +63,7 @@ class ItemStory extends StatelessWidget {
             ),
           ),
           CaroselImages(
-            story.attachments,
+            story.attachments.map((e) => e.content).toList(),
             margin: const EdgeInsetsGeometry.only(
               left: (42 + 8 + 8),
               right: 32,

@@ -7,6 +7,7 @@ import '../model/request/login_request.dart';
 import '../model/request/register_request.dart';
 import '../model/user.dart';
 import '../network/token/token_storage.dart';
+import '../utils/export_utils.dart';
 
 abstract class AuthRepository {
   Future<User> login(LoginRequest request);
@@ -27,6 +28,7 @@ class AuthRepositoryImpl implements AuthRepository {
     final response = await _apiClient.login(request);
     await _tokenStorage.setAccessToken(response.token);
     final user = response.user;
+    AppLogger.debug(user);
     _prefStorage.setObject(SharedPrefKey.user, user);
     return user;
   }
