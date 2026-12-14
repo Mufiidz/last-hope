@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'default_value.dart';
+import '../default_value.dart';
 
 abstract class IdGenerator {
   static final Random _random = Random.secure();

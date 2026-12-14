@@ -24,7 +24,7 @@ class NewStoryCubit extends BaseCubit<NewStoryState, NewStoryEffect> {
   void submitStory(Story story) async {
     emit(state.copyWith(statusState: StatusState.loading));
 
-    final param = PostStoryParam(state.pickedFiles, story);
+    final param = PostStoryParam(story: story, pickedFiles: state.pickedFiles);
 
     final result = await _postStoryUsecase.safeExecute(param);
 

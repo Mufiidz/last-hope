@@ -32,4 +32,15 @@ extension DatetimeExt on DateTime? {
 
     return DateFormat('dd/MM/yy', currentLocale).format(localDate);
   }
+
+  String format({String? pattern, String? locale}) {
+    final value = this;
+    if (value == null) {
+      return dashString();
+    }
+    final localDate = value.toLocal();
+    final currentLocale = locale ?? Intl.systemLocale;
+    final newPattern = pattern ?? 'yyyyMMddHHmmss';
+    return DateFormat(newPattern, currentLocale).format(localDate);
+  }
 }

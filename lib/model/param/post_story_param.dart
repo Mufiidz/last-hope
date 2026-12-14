@@ -5,5 +5,5 @@ class PostStoryParam {
   final List<PickedFileItem> pickedFiles;
   final Story story;
 
-  new(this.pickedFiles, this.story);
+  new({required this.story, this.pickedFiles = const []});
 }

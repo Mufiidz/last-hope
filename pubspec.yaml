@@ -55,6 +55,7 @@ dependencies:
   form_builder_validators: ^11.3.0
   intl: ^0.20.3
   file_picker: ^13.4.1
+  path: ^1.9.1
 
 dev_dependencies:
   flutter_test:

@@ -6,12 +6,16 @@ import '../data/storage/key_storage.dart';
 import '../data/storage/shared_pref_storage.dart';
 import '../mapper/attachment_mapper.dart';
 import '../model/attachment.dart';
+import '../model/picked_file_item.dart';
 import '../model/request/attachment_request.dart';
 import '../model/user.dart';
 import '../utils/export_utils.dart';
 
 abstract class AttachmentRepository {
-  Future<Attachment> postAttachment(AttachmentRequest request);
+  Future<Attachment> postAttachment(
+    AttachmentRequest request,
+    List<PickedFileItem> pickedFiles,
+  );
 }
 
 @Injectable(as: AttachmentRepository)
@@ -22,11 +26,14 @@ class AttachmentRepositoryImpl implements AttachmentRepository {
   new(this._apiClient, this._prefStorage);
 
   @override
-  Future<Attachment> postAttachment(AttachmentRequest request) async {
+  Future<Attachment> postAttachment(
+    AttachmentRequest request,
+    List<PickedFileItem> pickedFiles,
+  ) async {
     final user = _prefStorage.getObject<User>(SharedPrefKey.user);
     final currentUId = user?.id;
 
-    final pickedFile = request.pickedFiles.first;
+    final pickedFile = pickedFiles.first;
     request = request.copyWith(userId: currentUId);
 
     final mapRequest = Map<String, dynamic>.from(request.toMap());

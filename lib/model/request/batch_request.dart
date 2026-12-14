@@ -9,13 +9,13 @@ class BatchRequest with BatchRequestMappable {
   const BatchRequest(this.requests);
 }
 
-@MappableClass(includeTypeId: false)
+@MappableClass(includeTypeId: false, ignoreNull: true)
 class ItemBatchRequest<T> with ItemBatchRequestMappable<T> {
   final MethodType method;
   final String url;
-  final T body;
+  final T? body;
 
-  new({required this.method, required this.url, required this.body});
+  new({required this.method, required this.url, this.body});
 }
 
 @MappableEnum(caseStyle: CaseStyle.upperCase)

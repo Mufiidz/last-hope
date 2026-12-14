@@ -40,17 +40,12 @@ extension StoryResponseMapper on StoryResponse {
 }
 
 extension StoryMapper on Story {
-  StoryRequest toNewStory({bool isPublish = false}) => StoryRequest(
-    id: id,
-    isPublish: isPublish,
-    content: content,
-    creatorId: creator.id,
-  );
+  StoryRequest toNewStory({String? storyId}) =>
+      StoryRequest(id: storyId, content: content, creatorId: creator.id);
   StoryRequest toUpdateStory({bool isPublish = false, String? newContent}) =>
       StoryRequest(
         id: id,
         content: newContent ?? content,
-        isPublish: isPublish,
         creatorId: creator.id,
       );
 }
