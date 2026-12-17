@@ -48,14 +48,6 @@ class _NewStoryContentState extends State<NewStoryContent> {
         if (state.isError && state.message != null) {
           AppLogger.error(state.message);
           _showDialogError(context, state.message);
-          // context.pop(false);
-          // context.showSnackBar(
-          //   SnackBarWidget.byState(
-          //     context,
-          //     message: state.message.orEmpty(),
-          //     state: .error,
-          //   ),
-          // );
         }
       },
       child: Column(
@@ -82,7 +74,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 3.0),
                                 child: Text(
-                                  'widget.username',
+                                  widget.username,
                                   style: context.textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),

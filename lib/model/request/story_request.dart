@@ -7,12 +7,12 @@ part 'story_request.mapper.dart';
 
 @MappableClass(ignoreNull: true, includeTypeId: false)
 class StoryRequest extends BaseData with StoryRequestMappable {
-  final String creatorId;
+  final String userId;
   final String content;
 
   new({
     required this.content,
-    this.creatorId = kEmptyString,
+    this.userId = kEmptyString,
     super.id,
     super.updated,
     super.created,

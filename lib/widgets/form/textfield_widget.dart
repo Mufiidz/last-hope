@@ -3,15 +3,12 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../screen/login/login_field.dart';
-import '../utils/context_ext.dart';
-
-abstract interface class FormField {
-  String get key;
-}
+import '../../base/base_form_key.dart';
+import '../../screen/login/login_field.dart';
+import '../../utils/context_ext.dart';
 
 class TextFieldWidget extends FormBuilderTextField {
-  final FormField formField;
+  final FormKeyField formField;
   final String? label;
   final Widget? suffixIcon;
   final List<String? Function(String? value)> validators;

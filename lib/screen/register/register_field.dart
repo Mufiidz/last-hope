@@ -1,6 +1,6 @@
-import '../../widgets/widgets_export.dart';
+import '../../base/base_form_key.dart';
 
-enum RegisterField implements FormField {
+enum RegisterField implements FormKeyField {
   name,
   username,
   password,

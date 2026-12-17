@@ -30,8 +30,13 @@ class NewStoryCubit extends BaseCubit<NewStoryState, NewStoryEffect> {
 
     final newState = result.when(
       success: (value) => state.copyWith(statusState: .success),
-      error: (error) =>
-          state.copyWith(message: error.message, statusState: .failure),
+      error: (error) {
+        if (error is ValidationException) {
+          return state.copyWith(message: error.errorMessages.values.join(','), statusState: .failure);
+        } else {
+          return state.copyWith(message: error.message, statusState: .failure);
+        }
+      },
     );
     emit(newState);
   }

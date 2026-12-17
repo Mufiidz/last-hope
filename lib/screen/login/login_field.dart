@@ -1,6 +1,6 @@
-import '../../widgets/textfield_widget.dart';
+import '../../base/base_form_key.dart';
 
-enum LoginField implements FormField {
+enum LoginField implements FormKeyField {
   identity,
   password;
 

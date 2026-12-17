@@ -1,6 +1,6 @@
-import '../../widgets/widgets_export.dart';
+import '../../base/base_form_key.dart';
 
-enum NewStoryField implements FormField {
+enum NewStoryField implements FormKeyField {
   content;
 
   @override

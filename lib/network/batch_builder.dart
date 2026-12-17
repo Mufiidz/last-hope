@@ -46,6 +46,25 @@ class BatchBuilder {
   Future<BatchBuilder> attachment(
     MethodType methodType,
     AttachmentRequest body,
+    PickedFileItem attachment,
+  ) async {
+    final requestIndex = _requests.length;
+    add(methodType, body: body);
+    _formData.files.add(
+      MapEntry(
+        'requests.$requestIndex.content',
+        await MultipartFile.fromFile(
+          attachment.path,
+          filename: attachment.name,
+        ),
+      ),
+    );
+    return this;
+  }
+
+  Future<BatchBuilder> attachments(
+    MethodType methodType,
+    AttachmentRequest body,
     List<PickedFileItem> attachments,
   ) async {
     final requestIndex = _requests.length;

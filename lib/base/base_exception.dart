@@ -13,3 +13,8 @@ class ErrorException extends BaseException {
   @override
   String toString() => 'Exception: $message';
 }
+
+class ValidationException extends BaseException {
+  final Map<String, String> errorMessages;
+  new(super.message, this.errorMessages);
+}

@@ -51,8 +51,9 @@ class StoryRepositoryImpl implements StoryRepository {
 
   @override
   Future<String> postStory(PostStoryRequest request) async {
+    // TODO : Handle error validation
     final currentUserId = getUserId();
-    final story = request.story.copyWith(creatorId: currentUserId);
+    final story = request.story.copyWith(userId: currentUserId);
     final storyId = story.id ?? IdGenerator.create();
     final attachments = request.pickedFiles
         .map(
@@ -65,11 +66,13 @@ class StoryRepositoryImpl implements StoryRepository {
     final batchBuilder = BatchBuilder().add(.post, body: story);
 
     if (attachments.isNotEmpty) {
-      await batchBuilder.attachment(
-        .post,
-        AttachmentRequest(storyId: storyId, userId: currentUserId),
-        attachments,
-      );
+      for (final attachment in attachments) {
+        await batchBuilder.attachment(
+          .post,
+          AttachmentRequest(storyId: storyId, userId: currentUserId),
+          attachment,
+        );
+      }
     }
 
     batchBuilder.build();
