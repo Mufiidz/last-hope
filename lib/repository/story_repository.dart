@@ -1,15 +1,18 @@
 import 'package:injectable/injectable.dart';
 
 import '../base/base_exception.dart';
+import '../data/network/custom_apiclient.dart';
 import '../data/network/story_apiclient.dart';
 import '../data/storage/shared_pref_storage.dart';
 import '../mapper/story_mapper.dart';
 import '../model/request/story_request.dart';
+import '../model/response/story_response.dart';
 import '../model/story.dart';
+import '../model/story_feed.dart';
 import '../network/api_query_builder.dart';
 
 abstract class StoryRepository {
-  Future<List<Story>> getStories({int page});
+  Future<List<StoryFeed>> getStories({int page});
   Future<Story> postStory(StoryRequest body);
   Future<Story> updateStory(StoryRequest body);
   Future<void> deleteStory(String id);
@@ -19,30 +22,21 @@ abstract class StoryRepository {
 class StoryRepositoryImpl implements StoryRepository {
   final StoryApiClient _apiClient;
   final SharedPrefStorage _prefStorage;
+  final CustomApiClient _customApiClient;
 
-  new(this._apiClient, this._prefStorage);
+  new(this._apiClient, this._prefStorage, this._customApiClient);
 
   @override
-  Future<List<Story>> getStories({int page = 1}) async {
-    final query = ApiQueryBuilder()
-        .expand(['attachments_via_storyId', 'creatorId'])
-        .select([
-          '*',
-          'expand.attachments_via_storyId.content',
-          'expand.attachments_via_storyId.description',
-          'expand.attachments_via_storyId.id',
-          'expand.creatorId.name',
-          'expand.creatorId.username',
-        ]);
-    // .filterBy('isPublish = true');
-    final response = await _apiClient.getItems(
+  Future<List<StoryFeed>> getStories({int page = 1}) async {
+    final query = ApiQueryBuilder().orderByDesc('created');
+    final response = await _customApiClient.getItems<StoryResponse>(
+      CollectionType.feeds.name,
       page: page,
-      expand: query.expandParam,
-      field: query.fieldParam,
-      filter: query.filterParam,
+      perPage: 10,
+      sort: query.sortParam,
     );
 
-    final stories = response.items.map((e) => e.toStory()).toList();
+    final stories = response.items.map((e) => e.toFeedStory()).toList();
     return stories;
   }
 

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../model/story.dart';
+import '../../model/story_feed.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
 
 class ItemStory extends StatelessWidget {
-  final Story story;
+  final StoryFeed story;
   final VoidCallback? onClick;
   final VoidCallback? onActionMore;
   const ItemStory(this.story, {super.key, this.onClick, this.onActionMore});
@@ -46,7 +46,7 @@ class ItemStory extends StatelessWidget {
                         spacing: 4,
                         children: [
                           Text(
-                            story.creator.username,
+                            story.author.username,
                             style: context.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -77,6 +77,7 @@ class ItemStory extends StatelessWidget {
               left: (avatarSize + 8 + 8),
               right: 32,
             ),
+            height: 230,
           ),
           const SizedBox(height: 20),
         ],

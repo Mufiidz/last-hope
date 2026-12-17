@@ -1,6 +1,9 @@
 import '../../env.dart';
 
 class Endpoint {
+  /// Collection API Endpoint
+  static const String collectionUrl = '${Env.baseUrl}/collections';
+
   /// Auth API Endpoint
   static const String authUrl = '${Env.baseUrl}/collections/users';
 

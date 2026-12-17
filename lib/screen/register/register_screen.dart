@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../di/injection.dart';
 import '../../model/request/register_request.dart';
 import '../../utils/export_utils.dart';
-import '../../widgets/snackbar_widget.dart';
 import '../../widgets/widgets_export.dart';
 import 'cubit/register_cubit.dart';
 import 'register_field.dart';
