@@ -2,7 +2,7 @@ import 'package:dart_mappable/dart_mappable.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../base/base_export.dart';
-import '../../../model/story.dart';
+import '../../../model/story_feed.dart';
 import '../../../usecase/get_stories_usecase.dart';
 import '../../../utils/export_utils.dart';
 

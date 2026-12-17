@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:retrofit/retrofit.dart';
 
 import '../../model/request/story_request.dart';
-import '../../model/response/paging_response.dart';
 import '../../model/response/story_response.dart';
 import 'query_param_key.dart';
 
@@ -15,16 +14,6 @@ abstract class StoryApiClient {
   @POST('/records')
   Future<StoryResponse> create(
     @Body(nullToAbsent: true) StoryRequest body, {
-    @Query(QueryParamKey.expand) String? expand,
-    @Query(QueryParamKey.field) String? field,
-  });
-
-  @GET('/records')
-  Future<PagingResponse<StoryResponse>> getItems({
-    @Query(QueryParamKey.page) int? page,
-    @Query(QueryParamKey.perPage) int? perPage,
-    @Query(QueryParamKey.sort) String? sort,
-    @Query(QueryParamKey.filter) String? filter,
     @Query(QueryParamKey.expand) String? expand,
     @Query(QueryParamKey.field) String? field,
   });
