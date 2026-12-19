@@ -12,8 +12,7 @@ import 'cubit/new_story_cubit.dart';
 import 'new_story_field.dart';
 
 class NewStoryContent extends StatefulWidget {
-  final String username;
-  const NewStoryContent({this.username = kEmptyString, super.key});
+  const NewStoryContent({super.key});
 
   @override
   State<NewStoryContent> createState() => _NewStoryContentState();
@@ -34,7 +33,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocEffect.listener(
+    return BlocEffect.all(
       _cubit,
       listenWhen: (previous, current) =>
           previous.statusState != current.statusState,
@@ -50,7 +49,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
           _showDialogError(context, state.message);
         }
       },
-      child: Column(
+      builder: (context, state) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Flexible(
@@ -74,7 +73,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 3.0),
                                 child: Text(
-                                  widget.username,
+                                  state.username,
                                   style: context.textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),

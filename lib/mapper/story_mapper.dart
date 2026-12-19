@@ -27,7 +27,7 @@ extension StoryResponseMapper on StoryResponse {
     //     createdAt: created
   );
   StoryFeed toFeedStory() => StoryFeed(
-    id: id,
+    id: getId(),
     content: content,
     replyCount: replyCount,
     likesCount: likesCount,

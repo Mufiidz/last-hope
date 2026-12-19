@@ -35,6 +35,10 @@ abstract class BaseUseCase<T, Param> {
         ),
       };
     } on BaseException catch (e) {
+      if (e is SessionExpiredException) {
+        // TODO: Handle SessionExpiredException
+        return Result.error(e);
+      }
       return Result.error(e);
     } on MapperException catch (e) {
       AppLogger.error('ErrorBaseUsecase: $e', tag: 'MapperException', error: e);

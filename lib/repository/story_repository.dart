@@ -10,9 +10,10 @@ import '../mapper/story_mapper.dart';
 import '../model/request/attachment_request.dart';
 import '../model/request/post_story_request.dart';
 import '../model/request/story_request.dart';
+import '../model/response/story_response.dart';
 import '../model/story.dart';
-import '../model/user.dart';
 import '../model/story_feed.dart';
+import '../model/user.dart';
 import '../network/api_query_builder.dart';
 import '../network/batch_builder.dart';
 import '../network/network_exception.dart';
@@ -41,7 +42,6 @@ class StoryRepositoryImpl implements StoryRepository {
       CollectionType.feeds.name,
       page: page,
       perPage: 10,
-      sort: query.sortParam,
       sort: query.sortParam,
     );
 
