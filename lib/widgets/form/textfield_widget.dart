@@ -3,15 +3,12 @@ import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../screen/login/login_field.dart';
-import '../utils/context_ext.dart';
-
-abstract interface class FormField {
-  String get key;
-}
+import '../../base/base_form_key.dart';
+import '../../screen/login/login_field.dart';
+import '../../utils/context_ext.dart';
 
 class TextFieldWidget extends FormBuilderTextField {
-  final FormField formField;
+  final FormKeyField formField;
   final String? label;
   final Widget? suffixIcon;
   final List<String? Function(String? value)> validators;
@@ -19,6 +16,7 @@ class TextFieldWidget extends FormBuilderTextField {
   final String? hint;
   final EdgeInsetsGeometry contentPadding;
   final double? borderRadius;
+  final Widget? counter;
 
   TextFieldWidget(
     this.formField, {
@@ -47,12 +45,17 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
+    this.counter,
+    super.buildCounter,
+    super.onChanged,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
            labelText: label,
            suffixIcon: suffixIcon,
            filled: filled,
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide.none,
              borderRadius: BorderRadius.circular(borderRadius ?? 12),
@@ -94,6 +97,8 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
+    this.counter,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
@@ -101,6 +106,7 @@ class TextFieldWidget extends FormBuilderTextField {
            suffixIcon: suffixIcon,
            filled: filled,
            hintText: hint,
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide(
                width: 2,
@@ -173,6 +179,8 @@ class TextFieldWidget extends FormBuilderTextField {
     super.onSubmitted,
     super.textCapitalization,
     super.enableInteractiveSelection,
+    super.autofocus,
+    this.counter,
   }) : super(
          name: formField.key,
          decoration: InputDecoration(
@@ -180,6 +188,7 @@ class TextFieldWidget extends FormBuilderTextField {
            suffixIcon: suffixIcon,
            filled: filled,
            hintText: hint,
+           counter: counter,
            border: OutlineInputBorder(
              borderSide: BorderSide.none,
              borderRadius: BorderRadius.all(

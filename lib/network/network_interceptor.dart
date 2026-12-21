@@ -62,7 +62,15 @@ class NetworkInterceptor extends Interceptor {
     var errorResponse = ErrorResponse.empty();
 
     if (errorData is Map<String, dynamic>) {
-      errorResponse = ErrorResponseMapper.fromMap(errorData);
+      try {
+        errorResponse = ErrorResponseMapper.fromMap(errorData);
+      } catch (e) {
+        errorResponse = ErrorResponse(
+          data: emptyMap(),
+          status: errorData['status'],
+          message: errorData['message'],
+        );
+      }
     }
 
     return switch (statusCode) {

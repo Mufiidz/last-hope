@@ -1,4 +1,4 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,6 +6,7 @@ import '../../base/base_state.dart';
 import '../../di/injection.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
+import '../story/new_story_content.dart';
 import 'cubit/home_cubit.dart';
 import 'item_story.dart';
 
@@ -76,6 +77,42 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
+      floatingActionButton: BlocSelector<HomeCubit, HomeState, String?>(
+        bloc: _cubit,
+        selector: (state) => state.username,
+        builder: (context, state) {
+          if (state != null && state.isNotEmpty) {
+            return FloatingActionButton(
+              onPressed: () => _showAddStoryBottomSheet(context, state),
+              child: const Icon(Icons.add),
+            );
+          }
+          return const EmptyWidget();
+        },
+      ),
     );
+  }
+
+  void _showAddStoryBottomSheet(BuildContext context, String username) async {
+    final needRefresh = await BaseBottomSheet.show<bool>(
+      context: context,
+      title: 'New Story',
+      trailing: GestureDetector(
+        onTap: () => context.pop(),
+        child: Container(
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: context.colorScheme.primary,
+          ),
+          child: Icon(Icons.close, color: context.colorScheme.onPrimary),
+        ),
+      ),
+      builder: (context, scrollController) =>
+          NewStoryContent(username: username),
+    );
+
+    if (needRefresh == true) {
+      _cubit.getStories();
+    }
   }
 }

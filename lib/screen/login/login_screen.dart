@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
           listener: (context, state) {
             _loadingDialog.show(context, state.isLoading);
           },
-          sideEffect: (ctx, effect) => switch (effect) {
+          sideEffect: (effect) => switch (effect) {
             ShowFieldErrors(:final errors) => _showErrorField(errors),
             ShowSnackBar(:final message) => context.showSnackBar(
               SnackBarWidget.byState(

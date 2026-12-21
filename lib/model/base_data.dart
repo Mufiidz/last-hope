@@ -1,11 +1,26 @@
-import '../utils/string_ext.dart';
+import 'package:dart_mappable/dart_mappable.dart';
 
-abstract class BaseData {
-  final String? _id;
-  final DateTime? updated;
+import '../utils/export_utils.dart';
+
+part 'base_data.mapper.dart';
+
+class EmptyStringToNullHook extends MappingHook {
+  const new();
+
+  @override
+  Object? beforeDecode(Object? value) =>
+      value is String && value.trim().isEmpty ? null : value;
+}
+
+@MappableClass()
+class BaseData with BaseDataMappable {
+  final String? id;
+  @MappableField(hook: EmptyStringToNullHook())
   final DateTime? created;
+  @MappableField(hook: EmptyStringToNullHook())
+  final DateTime? updated;
 
-  new({this._id, this.updated, this.created});
+  new({this.id, this.created, this.updated});
 
-  String get id => _id.orEmpty();
+  String getId() => id.orEmpty();
 }

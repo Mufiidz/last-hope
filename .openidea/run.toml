@@ -1,0 +1,9 @@
+[[configurations]]
+id = "flutter:run"
+name = "flutter run"
+kind = "flutter"
+command = "flutter"
+args = ["run", "-t", "lib/main.dart", "--flavor=dev", "--dart-define-from-file=env/dev.json", "--verbose"]
+debug-adapter = "dart"
+params = { arguments = "--dart-define-from-file=env/dev.json --verbose", entry = "lib/main.dart", flavor = "dev" }
+target = ""

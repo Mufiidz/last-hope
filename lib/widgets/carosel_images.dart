@@ -17,7 +17,10 @@ class CaroselImages extends StatelessWidget {
   Widget build(BuildContext context) {
     return switch (images) {
       [] => const EmptyWidget(),
-      [var attachment] => Padding(padding: margin, child: _image(attachment)),
+      [var attachment] => Padding(
+        padding: margin,
+        child: _image(attachment),
+      ),
       _ => SizedBox(
         height: height,
         child: ListWidget.separated(
@@ -35,7 +38,7 @@ class CaroselImages extends StatelessWidget {
     constraints: BoxConstraints(maxHeight: height),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(16),
-      child: Image.network(url, fit: BoxFit.contain),
+      child: ImageWidget(url, fit: .contain),
     ),
   );
 }
