@@ -2,7 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../di/injection.dart';
-import '../../model/story.dart';
+import '../../model/base_story.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
 import '../home/item_story.dart';
@@ -11,7 +11,7 @@ import 'cubit/detail_story_cubit.dart';
 @RoutePage()
 class DetailStoryScreen extends StatefulWidget {
   final String storyId;
-  final Story? story;
+  final BaseStory? story;
   const new({@PathParam('id') required this.storyId, super.key, this.story});
 
   @override

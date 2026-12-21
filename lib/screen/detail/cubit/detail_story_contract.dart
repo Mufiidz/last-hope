@@ -5,7 +5,7 @@ part of 'detail_story_cubit.dart';
       GenerateMethods.stringify | GenerateMethods.equals | GenerateMethods.copy,
 )
 class DetailStoryState extends BaseState with DetailStoryStateMappable {
-  final Story? story;
+  final BaseStory? story;
 
   new({this.story, super.message, super.statusStateScreen, super.statusState});
 }

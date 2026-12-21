@@ -59,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   itemBuilder: (context, item, index) => ItemStory(
                     item,
                     onClick: () => context.router.navigate(
-                      DetailStoryRoute(storyId: item.id, story: item),
+                      DetailStoryRoute(storyId: item.id),
                     ),
                   ),
                   separatorBuilder: (context, index) =>

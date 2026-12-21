@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 
 import '../../../base/base_export.dart';
-import '../../../model/story.dart';
+import '../../../model/base_story.dart';
 import '../../../usecase/detail_story_usecase.dart';
 
 part 'detail_story_contract.dart';
@@ -15,9 +15,9 @@ class DetailStoryCubit extends BaseCubit<DetailStoryState, DetailStoryEffect> {
 
   DetailStoryCubit(this._detailStoryUseCase) : super(DetailStoryState());
 
-  Story? _localStory;
+  BaseStory? _localStory;
 
-  void init(String storyId, Story? story) {
+  void init(String storyId, BaseStory? story) {
     _localStory = story;
     getDetailStory(storyId);
   }

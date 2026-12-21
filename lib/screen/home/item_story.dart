@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../model/story_feed.dart';
+import '../../model/base_story.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
 
 class ItemStory extends StatelessWidget {
-  final StoryFeed story;
+  final BaseStory story;
   final VoidCallback? onClick;
   final VoidCallback? onActionMore;
   const ItemStory(this.story, {super.key, this.onClick, this.onActionMore});
@@ -63,12 +63,13 @@ class ItemStory extends StatelessWidget {
               ],
             ),
             CaroselImages(
-              story.attachments,
+              story.imageUrls,
               margin: const EdgeInsetsGeometry.only(
                 left: (avatarSize + 8 + 8),
                 right: 32,
               ),
-            height: 230,),
+              height: 230,
+            ),
             const SizedBox(height: 20),
           ],
         ),
