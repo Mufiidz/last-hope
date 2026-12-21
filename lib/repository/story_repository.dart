@@ -1,3 +1,4 @@
+import 'package:dart_mappable/dart_mappable.dart';
 import 'package:injectable/injectable.dart';
 
 import '../base/base_exception.dart';
@@ -21,6 +22,7 @@ import '../utils/export_utils.dart';
 
 abstract class StoryRepository {
   Future<List<StoryFeed>> getStories({int page});
+  Future<StoryFeed> getStory(String storyId);
   Future<String> postStory(PostStoryRequest request);
   Future<Story> updateStory(StoryRequest body);
   Future<void> deleteStory(String id);
@@ -33,7 +35,12 @@ class StoryRepositoryImpl implements StoryRepository {
   final SharedPrefStorage _sharedPrefStorage;
   final CustomApiClient _customApiClient;
 
-  new(this._apiClient, this._batchApiClient, this._sharedPrefStorage, this._customApiClient);
+  new(
+    this._apiClient,
+    this._batchApiClient,
+    this._sharedPrefStorage,
+    this._customApiClient,
+  );
 
   @override
   Future<List<StoryFeed>> getStories({int page = 1}) async {
@@ -102,5 +109,15 @@ class StoryRepositoryImpl implements StoryRepository {
       throw SessionExpiredException('User session is invalid or empty userId');
     }
     return rawUserId;
+  }
+
+  @override
+  Future<StoryFeed> getStory(String storyId) async {
+    if (storyId.isEmpty) throw ErrorException('Id cant be empty');
+    final response = await _customApiClient.getItem<StoryResponse>(
+      CollectionType.feeds.name,
+      id: storyId,
+    );
+    return response.toFeedStory();
   }
 }

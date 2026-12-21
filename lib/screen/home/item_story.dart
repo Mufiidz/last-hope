@@ -38,7 +38,7 @@ class ItemStory extends StatelessWidget {
                         spacing: 4,
                         children: [
                           Text(
-                            story.author.username,
+                            story.username,
                             style: context.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -62,17 +62,17 @@ class ItemStory extends StatelessWidget {
                 ),
               ],
             ),
-            CaroselImages(
-              story.imageUrls,
-              margin: const EdgeInsetsGeometry.only(
-                left: (avatarSize + 8 + 8),
-                right: 32,
-              ),
-              height: 230,
+          ),
+          CaroselImages(
+            story.imageUrls,
+            margin: const EdgeInsetsGeometry.only(
+              left: (avatarSize + 8 + 8),
+              right: 32,
             ),
-            const SizedBox(height: 20),
-          ],
-        ),
+            height: 230,
+          ),
+          const SizedBox(height: 20),
+        ],
       ),
     );
   }
