@@ -8,8 +8,6 @@ import '../base/base_effect.dart';
 import '../base/base_state.dart';
 
 typedef SideEffectWidgetListener<E extends BaseEffect> = void Function(
-  // TODO: Disable this context
-  BuildContext context,
   E effect,
 );
 
@@ -104,7 +102,7 @@ class _BlocEffectState<S extends BaseState, E extends BaseEffect>
     _effectSubscription = widget.bloc.sideEffect.listen((effect) {
       if (!mounted) return;
       // Baca callback terbaru saat event datang, bukan yang ditangkap di initState.
-      widget.sideEffect?.call(context, effect);
+      widget.sideEffect?.call(effect);
     });
   }
 

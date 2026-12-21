@@ -32,14 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final topOffset = context.mediaQueryPadding.top + kToolbarHeight + 2;
     return Scaffold(
-      appBar: AppBarWidget(
-        title: 'Ztories',
-        leading: const Icon(Icons.add, size: 32),
-        trailing: IconButtonWidget.filled(
-          iconData: Icons.add,
-          onPressed: () => showBottomSheet(context),
-        ),
-      ),
+      appBar: const AppBarWidget(title: 'Ztories'),
       extendBodyBehindAppBar: true,
       body: SizedBox(
         width: context.mediaSize.width,
@@ -84,14 +77,23 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () => showBottomSheet(context),
-        child: const Icon(Icons.add),
+      floatingActionButton: BlocSelector<HomeCubit, HomeState, String?>(
+        bloc: _cubit,
+        selector: (state) => state.username,
+        builder: (context, state) {
+          if (state != null && state.isNotEmpty) {
+            return FloatingActionButton(
+              onPressed: () => _showAddStoryBottomSheet(context, state),
+              child: const Icon(Icons.add),
+            );
+          }
+          return const EmptyWidget();
+        },
       ),
     );
   }
 
-  void showBottomSheet(BuildContext context) async {
+  void _showAddStoryBottomSheet(BuildContext context, String username) async {
     final needRefresh = await BaseBottomSheet.show<bool>(
       context: context,
       title: 'New Story',
@@ -105,7 +107,8 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Icon(Icons.close, color: context.colorScheme.onPrimary),
         ),
       ),
-      builder: (context, scrollController) => const NewStoryContent(),
+      builder: (context, scrollController) =>
+          NewStoryContent(username: username),
     );
 
     if (needRefresh == true) {

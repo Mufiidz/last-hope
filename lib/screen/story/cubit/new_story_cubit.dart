@@ -7,10 +7,8 @@ import '../../../model/param/file_picker_param.dart';
 import '../../../model/param/post_story_param.dart';
 import '../../../model/picked_file_item.dart';
 import '../../../model/story.dart';
-import '../../../usecase/current_user_usecase.dart';
 import '../../../usecase/pick_attachment_usecase.dart';
 import '../../../usecase/post_story_usecase.dart';
-import '../../../utils/default_value.dart';
 
 part 'new_story_contract.dart';
 part 'new_story_cubit.mapper.dart';
@@ -19,24 +17,11 @@ part 'new_story_cubit.mapper.dart';
 class NewStoryCubit extends BaseCubit<NewStoryState, NewStoryEffect> {
   final PostStoryUsecase _postStoryUseCase;
   final PickAttachmentUsecase _pickAttachmentUseCase;
-  final CurrentUserUsecase _currentUserUseCase;
 
   NewStoryCubit(
     this._postStoryUseCase,
     this._pickAttachmentUseCase,
-    this._currentUserUseCase,
-  ) : super(NewStoryState()) {
-    _init();
-  }
-
-  void _init() async {
-    final result = await _currentUserUseCase.safeExecute(const NoParam());
-    final newState = result.when(
-      success: (value) => state.copyWith(username: value.username),
-      error: (error) => state,
-    );
-    emit(newState);
-  }
+  ) : super(NewStoryState());
 
   void submitStory(Story story) async {
     emit(state.copyWith(statusState: StatusState.loading));

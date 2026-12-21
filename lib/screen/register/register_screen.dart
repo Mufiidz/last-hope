@@ -38,7 +38,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       body: BlocEffect.listener(
         _cubit,
-        sideEffect: (ctx, effect) => _handleEffect(context, effect),
+        sideEffect: (effect) => _handleEffect(context, effect),
         listenWhen: (previous, current) =>
             previous.statusState != current.statusState,
         listener: (BuildContext context, RegisterState state) {

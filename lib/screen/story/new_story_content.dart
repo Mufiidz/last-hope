@@ -12,7 +12,8 @@ import 'cubit/new_story_cubit.dart';
 import 'new_story_field.dart';
 
 class NewStoryContent extends StatefulWidget {
-  const NewStoryContent({super.key});
+  final String username;
+  const NewStoryContent({required this.username, super.key});
 
   @override
   State<NewStoryContent> createState() => _NewStoryContentState();
@@ -73,7 +74,7 @@ class _NewStoryContentState extends State<NewStoryContent> {
                               Padding(
                                 padding: const EdgeInsets.only(left: 3.0),
                                 child: Text(
-                                  state.username,
+                                  widget.username,
                                   style: context.textTheme.bodyLarge?.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),

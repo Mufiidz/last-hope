@@ -15,7 +15,7 @@ class SplashScreen extends StatelessWidget {
     return Scaffold(
       body: BlocEffect<SplashScreenState, SplashScreenEffect>(
         getIt<SplashScreenCubit>(),
-        sideEffect: (context, effect) => switch (effect) {
+        sideEffect: (effect) => switch (effect) {
           NavigateScreen(:final route) => context.router.replace(
             NamedRoute(route),
           ),
