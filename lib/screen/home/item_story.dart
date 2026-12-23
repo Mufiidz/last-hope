@@ -58,7 +58,10 @@ class ItemStory extends StatelessWidget {
 
                 GestureDetector(
                   onTap: onActionMore,
-                  child: const Icon(Icons.more_horiz),
+                  child: Icon(
+                    Icons.more_horiz,
+                    color: context.colorScheme.primary,
+                  ),
                 ),
               ],
             ),

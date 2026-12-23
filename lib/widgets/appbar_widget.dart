@@ -17,8 +17,9 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final VoidCallback? onBackPressed;
   final EdgeInsetsGeometry? actionsPadding;
   final bool centerTitle;
+  final EdgeInsets _margin;
 
-  const AppBarWidget({
+  AppBarWidget({
     this.trailing,
     this.actionsPadding,
     this.onBackPressed,
@@ -29,7 +30,16 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
     this.blurSigma = 2,
     this.showBackButton = false,
     this.centerTitle = true,
-  });
+    double marginTop = 4,
+    double marginLeft = 16,
+    double marginRight = 16,
+    double marginBottom = 6,
+  }) : _margin = EdgeInsets.only(
+         top: marginTop,
+         left: marginLeft,
+         right: marginRight,
+         bottom: marginBottom,
+       );
 
   @override
   Size get preferredSize => Size.fromHeight(height);
@@ -69,12 +79,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           Padding(
-            padding: EdgeInsets.only(
-              top: topPadding + 4,
-              left: 16,
-              right: 16,
-              bottom: 6,
-            ),
+            padding: _margin.copyWith(top: topPadding + _margin.top),
             child: Stack(
               alignment: Alignment.center,
               children: [

@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final topOffset = context.mediaQueryPadding.top + kToolbarHeight + 2;
     return Scaffold(
-      appBar: const AppBarWidget(title: 'Ztories'),
+      appBar: AppBarWidget(title: 'Ztories'),
       extendBodyBehindAppBar: true,
       body: SizedBox(
         width: context.mediaSize.width,

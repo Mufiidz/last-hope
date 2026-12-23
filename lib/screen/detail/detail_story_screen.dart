@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -38,8 +40,14 @@ class _DetailStoryScreenState extends State<DetailStoryScreen> {
       appBar: AppBarWidget(
         centerTitle: true,
         title: 'Ztories',
-        showBackButton: true,
-        onBackPressed: () => context.pop(),
+        leading: IconButtonWidget(
+          iconData: Platform.isIOS
+              ? Icons.arrow_back_ios_new
+              : Icons.arrow_back,
+          color: context.colorScheme.primary,
+          onPressed: () => context.pop(),
+        ),
+        marginLeft: 0,
       ),
       body: BlocEffect.all(
         _cubit,

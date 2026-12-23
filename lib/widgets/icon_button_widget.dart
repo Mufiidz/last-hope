@@ -5,8 +5,8 @@ class IconButtonWidget extends IconButton {
 
   IconButtonWidget({
     required this.iconData,
-    super.key,
-    required super.onPressed,
+    required super.onPressed, super.key,
+    super.color,
   }) : super(icon: Icon(iconData));
 
   IconButtonWidget.filled({
