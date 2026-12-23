@@ -15,6 +15,7 @@ class ItemStory extends StatelessWidget {
     const avatarSize = 42.0;
     return GestureDetector(
       onTap: onClick,
+      behavior: HitTestBehavior.opaque,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 8,
