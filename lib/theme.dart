@@ -4,390 +4,411 @@ import 'utils/context_ext.dart';
 
 class MaterialTheme {
   final BuildContext context;
+
   const MaterialTheme(this.context);
+
+  // ============================================================
+  // LIGHT COLOR SCHEME
+  // ============================================================
 
   static ColorScheme lightScheme() {
     return const ColorScheme(
       brightness: Brightness.light,
-      primary: Color(0xff000000),
-      surfaceTint: Color(0xff5e5e5e),
-      onPrimary: Color(0xffffffff),
-      primaryContainer: Color(0xff1b1b1b),
-      onPrimaryContainer: Color(0xff848484),
-      secondary: Color(0xff5e5e5e),
-      onSecondary: Color(0xffffffff),
-      secondaryContainer: Color(0xffe2e2e2),
-      onSecondaryContainer: Color(0xff646464),
-      tertiary: Color(0xff000000),
-      onTertiary: Color(0xffffffff),
-      tertiaryContainer: Color(0xff1b1b1b),
-      onTertiaryContainer: Color(0xff848484),
-      error: Color(0xffba1a1a),
-      onError: Color(0xffffffff),
-      errorContainer: Color(0xffffdad6),
-      onErrorContainer: Color(0xff93000a),
-      surface: Color(0xfff9f9f9),
-      onSurface: Color(0xff1b1b1b),
-      onSurfaceVariant: Color(0xff4c4546),
-      outline: Color(0xff7e7576),
-      outlineVariant: Color(0xffcfc4c5),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xff303030),
-      inversePrimary: Color(0xffc6c6c6),
-      primaryFixed: Color(0xffe2e2e2),
-      onPrimaryFixed: Color(0xff1b1b1b),
-      primaryFixedDim: Color(0xffc6c6c6),
-      onPrimaryFixedVariant: Color(0xff474747),
-      secondaryFixed: Color(0xffe2e2e2),
-      onSecondaryFixed: Color(0xff1b1b1b),
-      secondaryFixedDim: Color(0xffc6c6c6),
-      onSecondaryFixedVariant: Color(0xff474747),
-      tertiaryFixed: Color(0xffe2e2e2),
-      onTertiaryFixed: Color(0xff1b1b1b),
-      tertiaryFixedDim: Color(0xffc6c6c6),
-      onTertiaryFixedVariant: Color(0xff474747),
-      surfaceDim: Color(0xffdadada),
-      surfaceBright: Color(0xfff9f9f9),
-      surfaceContainerLowest: Color(0xffffffff),
-      surfaceContainerLow: Color(0xfff3f3f3),
-      surfaceContainer: Color(0xffeeeeee),
-      surfaceContainerHigh: Color(0xffe8e8e8),
-      surfaceContainerHighest: Color(0xffe2e2e2),
+
+      // ----------------------------------------------------------
+      // PRIMARY
+      // Warna utama aplikasi: hitam.
+      //
+      // Contoh penggunaan:
+      // - ElevatedButton / FilledButton default
+      // - Tombol aksi utama
+      // - Ikon dan teks utama
+      // ----------------------------------------------------------
+      primary: Color(0xFF000000),
+
+      // Warna teks/ikon di atas primary.
+      // Contoh: teks putih pada tombol hitam.
+      onPrimary: Color(0xFFFFFFFF),
+
+      // Latar turunan primary.
+      // Contoh: area highlight atau elemen monokrom.
+      primaryContainer: Color(0xFFF2F2F2),
+
+      // Konten di atas primaryContainer.
+      onPrimaryContainer: Color(0xFF000000),
+
+      // ----------------------------------------------------------
+      // SECONDARY
+      // Warna aksen alternatif: biru.
+      //
+      // Contoh penggunaan:
+      // - Tombol Follow
+      // - Link / hyperlink
+      // - Ikon aksi alternatif
+      // - Selected state tertentu
+      //
+      // Catatan: TextButton tidak otomatis menggunakan secondary.
+      // Gunakan ButtonStyle jika ingin menerapkan warna biru.
+      // ----------------------------------------------------------
+      secondary: Color(0xFF0095F6),
+
+      // Konten di atas secondary.
+      // Contoh: teks pada tombol biru.
+      onSecondary: Color(0xFFFFFFFF),
+
+      // Latar aksen biru yang lebih lembut.
+      // Contoh: badge, chip, selected item.
+      secondaryContainer: Color(0xFFE7F3FF),
+
+      // Konten di atas secondaryContainer.
+      onSecondaryContainer: Color(0xFF003B63),
+
+      // ----------------------------------------------------------
+      // TERTIARY
+      // Warna pendukung: abu-abu.
+      //
+      // Contoh penggunaan:
+      // - Ikon sekunder
+      // - Label kategori
+      // - Elemen dekoratif
+      // - Komponen pendukung
+      // ----------------------------------------------------------
+      tertiary: Color(0xFF525252),
+
+      // Konten di atas tertiary.
+      onTertiary: Color(0xFFFFFFFF),
+
+      // Latar turunan tertiary.
+      // Contoh: badge atau chip abu-abu.
+      tertiaryContainer: Color(0xFFF2F2F2),
+
+      // Konten di atas tertiaryContainer.
+      onTertiaryContainer: Color(0xFF262626),
+
+      // ----------------------------------------------------------
+      // ERROR
+      // Warna untuk kondisi kesalahan atau tindakan berbahaya.
+      //
+      // Contoh penggunaan:
+      // - Validasi form gagal
+      // - Error message
+      // - Tombol hapus permanen
+      // - Input tidak valid
+      // ----------------------------------------------------------
+      error: Color(0xFFDC2626),
+
+      // Konten di atas error.
+      onError: Color(0xFFFFFFFF),
+
+      // Latar pesan atau komponen error.
+      errorContainer: Color(0xFFFEE2E2),
+
+      // Konten di atas errorContainer.
+      onErrorContainer: Color(0xFF7F1D1D),
+
+      // ----------------------------------------------------------
+      // SURFACE
+      // Warna dasar area konten dan komponen.
+      //
+      // Contoh penggunaan:
+      // - Scaffold
+      // - Dialog
+      // - BottomSheet
+      // - NavigationBar
+      // - Card
+      // ----------------------------------------------------------
+      surface: Color(0xFFFFFFFF),
+
+      // Warna teks dan ikon utama di atas surface.
+      // Contoh: judul, isi teks, dan ikon utama.
+      onSurface: Color(0xFF000000),
+
+      // Warna teks/ikon sekunder di atas surface.
+      // Contoh: subtitle, hint, deskripsi, metadata.
+      onSurfaceVariant: Color(0xFF737373),
+
+      // Surface tint untuk efek overlay/elevasi Material.
+      surfaceTint: Color(0xFF000000),
+
+      // ----------------------------------------------------------
+      // OUTLINE
+      // Warna garis pembatas komponen.
+      //
+      // Contoh penggunaan:
+      // - Border input
+      // - OutlinedButton
+      // - Outline komponen
+      // ----------------------------------------------------------
+      outline: Color(0xFFA3A3A3),
+
+      // Garis pembatas yang lebih halus.
+      // Contoh: Divider dan separator.
+      outlineVariant: Color(0xFFE5E5E5),
+
+      // ----------------------------------------------------------
+      // SHADOW & SCRIM
+      // ----------------------------------------------------------
+
+      // Warna bayangan komponen.
+      // Contoh: Card, Dialog, dan komponen dengan elevation.
+      shadow: Color(0xFF000000),
+
+      // Warna overlay di belakang komponen modal.
+      // Contoh: Dialog, ModalBottomSheet, Drawer.
+      scrim: Color(0xFF000000),
+
+      // ----------------------------------------------------------
+      // INVERSE COLORS
+      // Warna yang berlawanan dengan surface tema saat ini.
+      //
+      // Contoh penggunaan:
+      // - SnackBar
+      // - Tooltip
+      // - Komponen dengan tampilan kontras terbalik
+      // ----------------------------------------------------------
+      inverseSurface: Color(0xFF262626),
+
+      // Konten di atas inverseSurface.
+      onInverseSurface: Color(0xFFFFFFFF),
+
+      // Warna primary pada konteks inverseSurface.
+      inversePrimary: Color(0xFFFFFFFF),
+
+      // ----------------------------------------------------------
+      // PRIMARY FIXED
+      // Warna primary yang tidak berubah antara light dan dark.
+      //
+      // Contoh penggunaan:
+      // - Komponen yang perlu konsisten lintas tema
+      // - Elemen dengan identitas visual tetap
+      // ----------------------------------------------------------
+      primaryFixed: Color(0xFFF2F2F2),
+      primaryFixedDim: Color(0xFFE5E5E5),
+      onPrimaryFixed: Color(0xFF000000),
+      onPrimaryFixedVariant: Color(0xFF404040),
+
+      // ----------------------------------------------------------
+      // SECONDARY FIXED
+      // Warna aksen biru yang tidak berubah antara tema.
+      //
+      // Contoh penggunaan:
+      // - Elemen branding
+      // - Komponen aksen yang konsisten lintas tema
+      // ----------------------------------------------------------
+      secondaryFixed: Color(0xFFE7F3FF),
+      secondaryFixedDim: Color(0xFFBAE0FF),
+      onSecondaryFixed: Color(0xFF003B63),
+      onSecondaryFixedVariant: Color(0xFF075985),
+
+      // ----------------------------------------------------------
+      // TERTIARY FIXED
+      // Warna pendukung abu-abu yang tetap lintas tema.
+      //
+      // Contoh penggunaan:
+      // - Badge
+      // - Label
+      // - Elemen dekoratif
+      // ----------------------------------------------------------
+      tertiaryFixed: Color(0xFFF2F2F2),
+      tertiaryFixedDim: Color(0xFFE5E5E5),
+      onTertiaryFixed: Color(0xFF262626),
+      onTertiaryFixedVariant: Color(0xFF525252),
+
+      // ----------------------------------------------------------
+      // SURFACE DIM & BRIGHT
+      // Variasi surface berdasarkan tingkat kecerahan.
+      //
+      // Contoh penggunaan:
+      // - Dim: area yang lebih redup dari surface utama
+      // - Bright: area konten yang lebih terang
+      // ----------------------------------------------------------
+      surfaceDim: Color(0xFFE5E5E5),
+      surfaceBright: Color(0xFFFFFFFF),
+
+      // ----------------------------------------------------------
+      // SURFACE CONTAINERS
+      // Tingkatan warna surface untuk membedakan area komponen.
+      //
+      // Contoh penggunaan:
+      // - Lowest: latar dasar
+      // - Low: Card atau section sederhana
+      // - Container: panel dan list group
+      // - High: menu atau panel yang lebih menonjol
+      // - Highest: input field atau area interaktif
+      // ----------------------------------------------------------
+      surfaceContainerLowest: Color(0xFFFFFFFF),
+      surfaceContainerLow: Color(0xFFFAFAFA),
+      surfaceContainer: Color(0xFFF5F5F5),
+      surfaceContainerHigh: Color(0xFFEEEEEE),
+      surfaceContainerHighest: Color(0xFFE5E5E5),
     );
   }
 
-  ThemeData light() {
-    return theme(lightScheme());
-  }
-
-  static ColorScheme lightMediumContrastScheme() {
-    return const ColorScheme(
-      brightness: Brightness.light,
-      primary: Color(0xff000000),
-      surfaceTint: Color(0xff5e5e5e),
-      onPrimary: Color(0xffffffff),
-      primaryContainer: Color(0xff1b1b1b),
-      onPrimaryContainer: Color(0xffa7a7a7),
-      secondary: Color(0xff363636),
-      onSecondary: Color(0xffffffff),
-      secondaryContainer: Color(0xff6d6d6d),
-      onSecondaryContainer: Color(0xffffffff),
-      tertiary: Color(0xff000000),
-      onTertiary: Color(0xffffffff),
-      tertiaryContainer: Color(0xff1b1b1b),
-      onTertiaryContainer: Color(0xffa7a7a7),
-      error: Color(0xff740006),
-      onError: Color(0xffffffff),
-      errorContainer: Color(0xffcf2c27),
-      onErrorContainer: Color(0xffffffff),
-      surface: Color(0xfff9f9f9),
-      onSurface: Color(0xff111111),
-      onSurfaceVariant: Color(0xff3b3436),
-      outline: Color(0xff585152),
-      outlineVariant: Color(0xff736b6c),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xff303030),
-      inversePrimary: Color(0xffc6c6c6),
-      primaryFixed: Color(0xff6d6d6d),
-      onPrimaryFixed: Color(0xffffffff),
-      primaryFixedDim: Color(0xff555555),
-      onPrimaryFixedVariant: Color(0xffffffff),
-      secondaryFixed: Color(0xff6d6d6d),
-      onSecondaryFixed: Color(0xffffffff),
-      secondaryFixedDim: Color(0xff555555),
-      onSecondaryFixedVariant: Color(0xffffffff),
-      tertiaryFixed: Color(0xff6d6d6d),
-      onTertiaryFixed: Color(0xffffffff),
-      tertiaryFixedDim: Color(0xff555555),
-      onTertiaryFixedVariant: Color(0xffffffff),
-      surfaceDim: Color(0xffc6c6c6),
-      surfaceBright: Color(0xfff9f9f9),
-      surfaceContainerLowest: Color(0xffffffff),
-      surfaceContainerLow: Color(0xfff3f3f3),
-      surfaceContainer: Color(0xffe8e8e8),
-      surfaceContainerHigh: Color(0xffdddddd),
-      surfaceContainerHighest: Color(0xffd1d1d1),
-    );
-  }
-
-  ThemeData lightMediumContrast() {
-    return theme(lightMediumContrastScheme());
-  }
-
-  static ColorScheme lightHighContrastScheme() {
-    return const ColorScheme(
-      brightness: Brightness.light,
-      primary: Color(0xff000000),
-      surfaceTint: Color(0xff5e5e5e),
-      onPrimary: Color(0xffffffff),
-      primaryContainer: Color(0xff1b1b1b),
-      onPrimaryContainer: Color(0xffd0d0d0),
-      secondary: Color(0xff2c2c2c),
-      onSecondary: Color(0xffffffff),
-      secondaryContainer: Color(0xff494949),
-      onSecondaryContainer: Color(0xffffffff),
-      tertiary: Color(0xff000000),
-      onTertiary: Color(0xffffffff),
-      tertiaryContainer: Color(0xff1b1b1b),
-      onTertiaryContainer: Color(0xffd0d0d0),
-      error: Color(0xff600004),
-      onError: Color(0xffffffff),
-      errorContainer: Color(0xff98000a),
-      onErrorContainer: Color(0xffffffff),
-      surface: Color(0xfff9f9f9),
-      onSurface: Color(0xff000000),
-      onSurfaceVariant: Color(0xff000000),
-      outline: Color(0xff312b2c),
-      outlineVariant: Color(0xff4f4749),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xff303030),
-      inversePrimary: Color(0xffc6c6c6),
-      primaryFixed: Color(0xff494949),
-      onPrimaryFixed: Color(0xffffffff),
-      primaryFixedDim: Color(0xff333333),
-      onPrimaryFixedVariant: Color(0xffffffff),
-      secondaryFixed: Color(0xff494949),
-      onSecondaryFixed: Color(0xffffffff),
-      secondaryFixedDim: Color(0xff333333),
-      onSecondaryFixedVariant: Color(0xffffffff),
-      tertiaryFixed: Color(0xff494949),
-      onTertiaryFixed: Color(0xffffffff),
-      tertiaryFixedDim: Color(0xff333333),
-      onTertiaryFixedVariant: Color(0xffffffff),
-      surfaceDim: Color(0xffb9b9b9),
-      surfaceBright: Color(0xfff9f9f9),
-      surfaceContainerLowest: Color(0xffffffff),
-      surfaceContainerLow: Color(0xfff1f1f1),
-      surfaceContainer: Color(0xffe2e2e2),
-      surfaceContainerHigh: Color(0xffd4d4d4),
-      surfaceContainerHighest: Color(0xffc6c6c6),
-    );
-  }
-
-  ThemeData lightHighContrast() {
-    return theme(lightHighContrastScheme());
-  }
+  // ============================================================
+  // DARK COLOR SCHEME
+  // ============================================================
 
   static ColorScheme darkScheme() {
     return const ColorScheme(
       brightness: Brightness.dark,
-      primary: Color(0xffc6c6c6),
-      surfaceTint: Color(0xffc6c6c6),
-      onPrimary: Color(0xff303030),
-      primaryContainer: Color(0xff000000),
-      onPrimaryContainer: Color(0xff757575),
-      secondary: Color(0xffc6c6c6),
-      onSecondary: Color(0xff303030),
-      secondaryContainer: Color(0xff474747),
-      onSecondaryContainer: Color(0xffb5b5b5),
-      tertiary: Color(0xffc6c6c6),
-      onTertiary: Color(0xff303030),
-      tertiaryContainer: Color(0xff000000),
-      onTertiaryContainer: Color(0xff757575),
-      error: Color(0xffffb4ab),
-      onError: Color(0xff690005),
-      errorContainer: Color(0xff93000a),
-      onErrorContainer: Color(0xffffdad6),
-      surface: Color(0xff131313),
-      onSurface: Color(0xffe2e2e2),
-      onSurfaceVariant: Color(0xffcfc4c5),
-      outline: Color(0xff988e90),
-      outlineVariant: Color(0xff4c4546),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xffe2e2e2),
-      inversePrimary: Color(0xff5e5e5e),
-      primaryFixed: Color(0xffe2e2e2),
-      onPrimaryFixed: Color(0xff1b1b1b),
-      primaryFixedDim: Color(0xffc6c6c6),
-      onPrimaryFixedVariant: Color(0xff474747),
-      secondaryFixed: Color(0xffe2e2e2),
-      onSecondaryFixed: Color(0xff1b1b1b),
-      secondaryFixedDim: Color(0xffc6c6c6),
-      onSecondaryFixedVariant: Color(0xff474747),
-      tertiaryFixed: Color(0xffe2e2e2),
-      onTertiaryFixed: Color(0xff1b1b1b),
-      tertiaryFixedDim: Color(0xffc6c6c6),
-      onTertiaryFixedVariant: Color(0xff474747),
-      surfaceDim: Color(0xff131313),
-      surfaceBright: Color(0xff393939),
-      surfaceContainerLowest: Color(0xff0e0e0e),
-      surfaceContainerLow: Color(0xff1b1b1b),
-      surfaceContainer: Color(0xff1f1f1f),
-      surfaceContainerHigh: Color(0xff2a2a2a),
-      surfaceContainerHighest: Color(0xff353535),
+
+      // PRIMARY
+      // Warna utama aplikasi: putih.
+      // Contoh: tombol utama, ikon, dan teks utama.
+      primary: Color(0xFFFFFFFF),
+
+      // Konten di atas primary.
+      onPrimary: Color(0xFF000000),
+
+      // Latar turunan primary.
+      primaryContainer: Color(0xFF262626),
+
+      // Konten di atas primaryContainer.
+      onPrimaryContainer: Color(0xFFFFFFFF),
+
+      // SECONDARY
+      // Aksen biru untuk Follow, link, dan aksi alternatif.
+      secondary: Color(0xFF0095F6),
+
+      // Konten di atas secondary.
+      onSecondary: Color(0xFFFFFFFF),
+
+      // Latar aksen biru.
+      secondaryContainer: Color(0xFF102A3D),
+
+      // Konten di atas secondaryContainer.
+      onSecondaryContainer: Color(0xFFB8E2FF),
+
+      // TERTIARY
+      // Warna pendukung abu-abu.
+      tertiary: Color(0xFFB3B3B3),
+
+      // Konten di atas tertiary.
+      onTertiary: Color(0xFF000000),
+
+      // Latar turunan tertiary.
+      tertiaryContainer: Color(0xFF262626),
+
+      // Konten di atas tertiaryContainer.
+      onTertiaryContainer: Color(0xFFE5E5E5),
+
+      // ERROR
+      // Warna untuk kondisi error dan tindakan berbahaya.
+      error: Color(0xFFF87171),
+      onError: Color(0xFF450A0A),
+      errorContainer: Color(0xFF7F1D1D),
+      onErrorContainer: Color(0xFFFEE2E2),
+
+      // SURFACE
+      // Warna dasar aplikasi: hitam.
+      // Contoh: Scaffold, Dialog, BottomSheet, Card.
+      surface: Color(0xFF000000),
+
+      // Konten utama di atas surface.
+      onSurface: Color(0xFFFFFFFF),
+
+      // Konten sekunder di atas surface.
+      onSurfaceVariant: Color(0xFFA3A3A3),
+
+      // Surface tint untuk efek overlay/elevasi Material.
+      surfaceTint: Color(0xFFFFFFFF),
+
+      // OUTLINE
+      // Border komponen.
+      outline: Color(0xFF737373),
+
+      // Divider dan separator yang lebih halus.
+      outlineVariant: Color(0xFF333333),
+
+      // SHADOW & SCRIM
+      shadow: Color(0xFF000000),
+      scrim: Color(0xFF000000),
+
+      // INVERSE COLORS
+      inverseSurface: Color(0xFFE5E5E5),
+      onInverseSurface: Color(0xFF000000),
+      inversePrimary: Color(0xFF000000),
+
+      // PRIMARY FIXED
+      // Tetap sama pada light dan dark theme.
+      primaryFixed: Color(0xFFF2F2F2),
+      primaryFixedDim: Color(0xFFE5E5E5),
+      onPrimaryFixed: Color(0xFF000000),
+      onPrimaryFixedVariant: Color(0xFF404040),
+
+      // SECONDARY FIXED
+      // Aksen biru yang tetap sama lintas tema.
+      secondaryFixed: Color(0xFFE7F3FF),
+      secondaryFixedDim: Color(0xFFBAE0FF),
+      onSecondaryFixed: Color(0xFF003B63),
+      onSecondaryFixedVariant: Color(0xFF075985),
+
+      // TERTIARY FIXED
+      // Warna abu-abu yang tetap sama lintas tema.
+      tertiaryFixed: Color(0xFFF2F2F2),
+      tertiaryFixedDim: Color(0xFFE5E5E5),
+      onTertiaryFixed: Color(0xFF262626),
+      onTertiaryFixedVariant: Color(0xFF525252),
+
+      // SURFACE DIM & BRIGHT
+      surfaceDim: Color(0xFF000000),
+      surfaceBright: Color(0xFF333333),
+
+      // SURFACE CONTAINERS
+      // Tingkatan surface untuk Card, panel, input, dan area konten.
+      surfaceContainerLowest: Color(0xFF000000),
+      surfaceContainerLow: Color(0xFF121212),
+      surfaceContainer: Color(0xFF1A1A1A),
+      surfaceContainerHigh: Color(0xFF262626),
+      surfaceContainerHighest: Color(0xFF333333),
     );
   }
 
-  ThemeData dark() {
-    return theme(darkScheme());
-  }
+  // ============================================================
+  // THEME DATA
+  // ============================================================
 
-  static ColorScheme darkMediumContrastScheme() {
-    return const ColorScheme(
-      brightness: Brightness.dark,
-      primary: Color(0xffdcdcdc),
-      surfaceTint: Color(0xffc6c6c6),
-      onPrimary: Color(0xff262626),
-      primaryContainer: Color(0xff919191),
-      onPrimaryContainer: Color(0xff000000),
-      secondary: Color(0xffdcdcdc),
-      onSecondary: Color(0xff262626),
-      secondaryContainer: Color(0xff919191),
-      onSecondaryContainer: Color(0xff000000),
-      tertiary: Color(0xffdcdcdc),
-      onTertiary: Color(0xff262626),
-      tertiaryContainer: Color(0xff919191),
-      onTertiaryContainer: Color(0xff000000),
-      error: Color(0xffffd2cc),
-      onError: Color(0xff540003),
-      errorContainer: Color(0xffff5449),
-      onErrorContainer: Color(0xff000000),
-      surface: Color(0xff131313),
-      onSurface: Color(0xffffffff),
-      onSurfaceVariant: Color(0xffe5dadb),
-      outline: Color(0xffbaafb1),
-      outlineVariant: Color(0xff988e8f),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xffe2e2e2),
-      inversePrimary: Color(0xff484848),
-      primaryFixed: Color(0xffe2e2e2),
-      onPrimaryFixed: Color(0xff111111),
-      primaryFixedDim: Color(0xffc6c6c6),
-      onPrimaryFixedVariant: Color(0xff363636),
-      secondaryFixed: Color(0xffe2e2e2),
-      onSecondaryFixed: Color(0xff111111),
-      secondaryFixedDim: Color(0xffc6c6c6),
-      onSecondaryFixedVariant: Color(0xff363636),
-      tertiaryFixed: Color(0xffe2e2e2),
-      onTertiaryFixed: Color(0xff111111),
-      tertiaryFixedDim: Color(0xffc6c6c6),
-      onTertiaryFixedVariant: Color(0xff363636),
-      surfaceDim: Color(0xff131313),
-      surfaceBright: Color(0xff444444),
-      surfaceContainerLowest: Color(0xff070707),
-      surfaceContainerLow: Color(0xff1d1d1d),
-      surfaceContainer: Color(0xff282828),
-      surfaceContainerHigh: Color(0xff323232),
-      surfaceContainerHighest: Color(0xff3e3e3e),
-    );
-  }
+  ThemeData light() => theme(lightScheme());
 
-  ThemeData darkMediumContrast() {
-    return theme(darkMediumContrastScheme());
-  }
-
-  static ColorScheme darkHighContrastScheme() {
-    return const ColorScheme(
-      brightness: Brightness.dark,
-      primary: Color(0xfff0f0f0),
-      surfaceTint: Color(0xffc6c6c6),
-      onPrimary: Color(0xff000000),
-      primaryContainer: Color(0xffc2c2c2),
-      onPrimaryContainer: Color(0xff0b0b0b),
-      secondary: Color(0xfff0f0f0),
-      onSecondary: Color(0xff000000),
-      secondaryContainer: Color(0xffc2c2c2),
-      onSecondaryContainer: Color(0xff0b0b0b),
-      tertiary: Color(0xfff0f0f0),
-      onTertiary: Color(0xff000000),
-      tertiaryContainer: Color(0xffc2c2c2),
-      onTertiaryContainer: Color(0xff0b0b0b),
-      error: Color(0xffffece9),
-      onError: Color(0xff000000),
-      errorContainer: Color(0xffffaea4),
-      onErrorContainer: Color(0xff220001),
-      surface: Color(0xff131313),
-      onSurface: Color(0xffffffff),
-      onSurfaceVariant: Color(0xffffffff),
-      outline: Color(0xfff9edef),
-      outlineVariant: Color(0xffcbc0c1),
-      shadow: Color(0xff000000),
-      scrim: Color(0xff000000),
-      inverseSurface: Color(0xffe2e2e2),
-      inversePrimary: Color(0xff484848),
-      primaryFixed: Color(0xffe2e2e2),
-      onPrimaryFixed: Color(0xff000000),
-      primaryFixedDim: Color(0xffc6c6c6),
-      onPrimaryFixedVariant: Color(0xff111111),
-      secondaryFixed: Color(0xffe2e2e2),
-      onSecondaryFixed: Color(0xff000000),
-      secondaryFixedDim: Color(0xffc6c6c6),
-      onSecondaryFixedVariant: Color(0xff111111),
-      tertiaryFixed: Color(0xffe2e2e2),
-      onTertiaryFixed: Color(0xff000000),
-      tertiaryFixedDim: Color(0xffc6c6c6),
-      onTertiaryFixedVariant: Color(0xff111111),
-      surfaceDim: Color(0xff131313),
-      surfaceBright: Color(0xff505050),
-      surfaceContainerLowest: Color(0xff000000),
-      surfaceContainerLow: Color(0xff1f1f1f),
-      surfaceContainer: Color(0xff303030),
-      surfaceContainerHigh: Color(0xff3b3b3b),
-      surfaceContainerHighest: Color(0xff474747),
-    );
-  }
-
-  ThemeData darkHighContrast() {
-    return theme(darkHighContrastScheme());
-  }
+  ThemeData dark() => theme(darkScheme());
 
   ThemeData theme(ColorScheme colorScheme) {
-    final TextTheme textTheme = context.createTextTheme();
+    final textTheme = context.createTextTheme();
+
     return ThemeData(
       useMaterial3: true,
       brightness: colorScheme.brightness,
       colorScheme: colorScheme,
+
+      // Warna teks default mengikuti onSurface.
       textTheme: textTheme.apply(
         bodyColor: colorScheme.onSurface,
         displayColor: colorScheme.onSurface,
       ),
-      inputDecorationTheme: InputDecorationTheme(
-        fillColor: Colors.grey.shade100,
-      ),
+
+      // Background utama aplikasi.
       scaffoldBackgroundColor: colorScheme.surface,
       canvasColor: colorScheme.surface,
+
+      // InputDecoration
+      // Contoh: TextField dan TextFormField.
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: colorScheme.surfaceContainerHighest,
+      ),
+
+      // Divider
+      // Contoh: pemisah antar-item pada ListView.
+      dividerTheme: DividerThemeData(color: colorScheme.outlineVariant),
+
+      // Card
+      // Contoh: Card, panel, dan content container.
+      cardTheme: CardThemeData(
+        color: colorScheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        margin: EdgeInsets.zero,
+      ),
     );
   }
-
-  List<ExtendedColor> get extendedColors => [];
-}
-
-class ExtendedColor {
-  final Color seed, value;
-  final ColorFamily light;
-  final ColorFamily lightHighContrast;
-  final ColorFamily lightMediumContrast;
-  final ColorFamily dark;
-  final ColorFamily darkHighContrast;
-  final ColorFamily darkMediumContrast;
-
-  const ExtendedColor({
-    required this.seed,
-    required this.value,
-    required this.light,
-    required this.lightHighContrast,
-    required this.lightMediumContrast,
-    required this.dark,
-    required this.darkHighContrast,
-    required this.darkMediumContrast,
-  });
-}
-
-class ColorFamily {
-  const ColorFamily({
-    required this.color,
-    required this.onColor,
-    required this.colorContainer,
-    required this.onColorContainer,
-  });
-
-  final Color color;
-  final Color onColor;
-  final Color colorContainer;
-  final Color onColorContainer;
 }
