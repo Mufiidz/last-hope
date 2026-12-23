@@ -1,17 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../model/story_feed.dart';
+import '../../model/base_story.dart';
 import '../../utils/export_utils.dart';
 import '../../widgets/widgets_export.dart';
 
 class ItemStory extends StatelessWidget {
-  final StoryFeed story;
+  final BaseStory story;
   final VoidCallback? onClick;
   final VoidCallback? onActionMore;
   const ItemStory(this.story, {super.key, this.onClick, this.onActionMore});
 
   @override
   Widget build(BuildContext context) {
+    const avatarSize = 42.0;
     return GestureDetector(
       onTap: onClick,
       child: Column(
@@ -37,7 +38,7 @@ class ItemStory extends StatelessWidget {
                         spacing: 4,
                         children: [
                           Text(
-                            story.author.username,
+                            story.username,
                             style: context.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
@@ -57,15 +58,18 @@ class ItemStory extends StatelessWidget {
 
                 GestureDetector(
                   onTap: onActionMore,
-                  child: const Icon(Icons.more_horiz),
+                  child: Icon(
+                    Icons.more_horiz,
+                    color: context.colorScheme.primary,
+                  ),
                 ),
               ],
             ),
           ),
           CaroselImages(
-            story.attachments,
+            story.imageUrls,
             margin: const EdgeInsetsGeometry.only(
-              left: (42 + 8 + 8),
+              left: (avatarSize + 8 + 8),
               right: 32,
             ),
             height: 230,

@@ -1,21 +1,25 @@
 import 'package:dart_mappable/dart_mappable.dart';
 
 import '../utils/default_value.dart';
+import 'base_story.dart';
 import 'user.dart';
 
 part 'story_feed.mapper.dart';
 
+// TODO : Better use this or Story
 @MappableClass()
-class StoryFeed with StoryFeedMappable {
+class StoryFeed with StoryFeedMappable implements BaseStory {
   final String id;
-  final String content;
   final int replyCount;
   final int likesCount;
   final User author;
+  @override
+  final String content;
   final List<String> attachments;
+  @override
   final DateTime? createdAt;
 
-  const StoryFeed({
+  StoryFeed({
     required this.id,
     required this.content,
     this.replyCount = kZeroInt,
@@ -24,4 +28,10 @@ class StoryFeed with StoryFeedMappable {
     this.attachments = const [],
     this.createdAt,
   });
+
+  @override
+  String get username => author.username;
+
+  @override
+  List<String> get imageUrls => attachments;
 }
