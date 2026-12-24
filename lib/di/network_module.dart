@@ -5,7 +5,13 @@ import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 
+import '../data/network/attachment_apiclient.dart';
 import '../data/network/auth_apiclient.dart';
+import '../data/network/batch_apiclient.dart';
+import '../data/network/custom_apiclient.dart';
+import '../data/network/endpoint.dart';
+import '../data/network/story_apiclient.dart';
+import '../env.dart';
 import '../network/network_interceptor.dart';
 import '../network/session_interceptor.dart';
 
@@ -46,5 +52,22 @@ abstract class NetworkModule {
   }
 
   @singleton
-  AuthApiClient provideAuthApiClient(Dio dio) => AuthApiClient(dio);
+  AuthApiClient provideAuthApiClient(Dio dio) =>
+      AuthApiClient(dio, baseUrl: Endpoint.authUrl);
+
+  @singleton
+  StoryApiClient provideStoryApiClient(Dio dio) =>
+      StoryApiClient(dio, baseUrl: Endpoint.storyUrl);
+
+  @singleton
+  AttachmentApiClient provideAttachmentApiClient(Dio dio) =>
+      AttachmentApiClient(dio, baseUrl: Endpoint.attachmentUrl);
+
+  @singleton
+  BatchApiClient provideBatchApiClient(Dio dio) =>
+      BatchApiClient(dio, baseUrl: Env.baseUrl);
+
+  @singleton
+  CustomApiClient provideCustomApliClient(Dio dio) =>
+      CustomApiClient(dio, baseUrl: Endpoint.collectionUrl);
 }

@@ -7,7 +7,6 @@ final GlobalKey<NavigatorState> appNavigatorKey = GlobalKey<NavigatorState>();
 
 @AutoRouterConfig()
 class AppRouter extends RootStackRouter {
-
   AppRouter() : super(navigatorKey: appNavigatorKey);
 
   @override
@@ -16,6 +15,16 @@ class AppRouter extends RootStackRouter {
   @override
   List<AutoRoute> get routes => [
     AutoRoute(page: SplashRoute.page, initial: true),
-    AutoRoute(page: LoginRoute.page),
+    AutoRoute(page: LoginRoute.page, path: AppRoutePath.login),
+    AutoRoute(page: RegisterRoute.page, path: AppRoutePath.register),
+    AutoRoute(page: HomeRoute.page, path: AppRoutePath.home),
+    AutoRoute(page: DetailStoryRoute.page, path: AppRoutePath.detailStory),
   ];
+}
+
+abstract class AppRoutePath {
+  static const String login = '/login';
+  static const String register = '/register';
+  static const String home = '/';
+  static const String detailStory = '/stories/:id';
 }

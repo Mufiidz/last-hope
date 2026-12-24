@@ -1,35 +1,47 @@
 import 'package:dio/dio.dart';
 import 'package:injectable/injectable.dart';
 
-import '../base/base_exception.dart';
 import '../model/response/error_response.dart';
-import '../utils/app_logger.dart';
+import '../utils/export_utils.dart';
+import 'network_exception.dart';
 
 @singleton
 class NetworkInterceptor extends Interceptor {
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
     final newException = switch (err.type) {
-      DioExceptionType.connectionTimeout => NetworkException(
-        'Koneksi internet terputus',
-      ),
+      // TODO: Maybe can be showing error bottomsheet
+      DioExceptionType.connectionTimeout => () {
+        AppLogger.error('connectionError', error: err);
+        return ConnectionErrorException(
+          title: 'Connection Timeout',
+          message: 'Koneksi internet terputus',
+          errorType: err.type,
+        );
+      }(),
       DioExceptionType.sendTimeout => NetworkException(
         'Gagal mengirim data ke server',
       ),
       DioExceptionType.receiveTimeout => NetworkException(
         'Server terlalu lama merespons',
       ),
-      // TODO: maybe better to showing bottom sheet internet error
-      DioExceptionType.connectionError => NetworkException(
-        'Tidak ada koneksi internet',
-      ),
+      DioExceptionType.connectionError => () {
+        // TODO: Handle this when get connection error or when cant connect to server
+        AppLogger.error('connectionError', error: err);
+        return ConnectionErrorException(
+          title: 'Connection Error',
+          message: 'Tidak ada koneksi internet',
+          errorType: err.type,
+        );
+      }(),
       DioExceptionType.badResponse => _handleBadResponse(err),
+
       _ => () {
         AppLogger.error(
           err.message ?? 'Unknown error',
-          'Network Interceptor',
-          err.error,
-          err.stackTrace,
+          tag: 'Network Interceptor',
+          error: err.error,
+          stackTrace: err.stackTrace,
         );
         return NetworkException(err.message ?? 'Unknown error');
       }(),
@@ -50,19 +62,32 @@ class NetworkInterceptor extends Interceptor {
     var errorResponse = ErrorResponse.empty();
 
     if (errorData is Map<String, dynamic>) {
-      errorResponse = ErrorResponseMapper.fromMap(errorData);
+      try {
+        errorResponse = ErrorResponseMapper.fromMap(errorData);
+      } catch (e) {
+        errorResponse = ErrorResponse(
+          data: emptyMap(),
+          status: errorData['status'],
+          message: errorData['message'],
+        );
+      }
     }
 
     return switch (statusCode) {
-      400 => BadRequestException(errorResponse),
+      400 => () {
+        if (errorResponse.data.isNotEmpty) {
+          return BadRequestException(errorResponse);
+        }
+        return NetworkException(errorResponse.message);
+      }(),
       403 => () {
         AppLogger.error(
           'Forbidden: ${errorResponse.message}',
-          'Network Interceptor: Forbidden',
-          errorData,
-          err.stackTrace,
+          tag: 'Network Interceptor: Forbidden',
+          error: errorData,
+          stackTrace: err.stackTrace,
         );
-        return NetworkException('Not Allowed');
+        return ForbiddenException('Not Allowed');
       }(),
       404 => NetworkException('Not found'),
       int code when code >= 500 && code < 600 => NetworkException(
@@ -71,9 +96,9 @@ class NetworkInterceptor extends Interceptor {
       _ => () {
         AppLogger.error(
           'Error Bad Response ($statusCode)',
-          'Network Interceptor: Bad Response',
-          errorData,
-          err.stackTrace,
+          tag: 'Network Interceptor: Bad Response',
+          error: errorData,
+          stackTrace: err.stackTrace,
         );
         return NetworkException('Terjadi kesalahan');
       }(),

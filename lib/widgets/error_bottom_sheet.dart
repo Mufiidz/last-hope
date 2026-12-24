@@ -1,4 +1,3 @@
-import 'package:auto_route/auto_route.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../model/error_bottomsheet_data.dart';
@@ -24,13 +23,11 @@ class ErrorBottomSheet extends StatelessWidget {
     required ErrorBottomSheetData data,
     VoidCallback? onDismiss,
     bool isDismissible = true,
+    bool useRootNavigator = false,
   }) {
-    if (context.router.canPop()) {
-      context.pop();
-    }
-
     showModalBottomSheet(
       context: context,
+      useRootNavigator: useRootNavigator,
       builder: (context) => ErrorBottomSheet._(
         title: data.title ?? 'Error',
         message: data.message ?? 'Something went wrong',

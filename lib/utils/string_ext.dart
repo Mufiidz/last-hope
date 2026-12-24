@@ -13,4 +13,20 @@ extension StringExt on String? {
     final value = this?.trim();
     return value != null && value.isNotEmpty;
   }
+
+  bool isBlank() {
+    final value = this?.trim();
+    return value != null && value.isEmpty;
+  }
+
+  bool isValidUrl() {
+    var value = this?.trim();
+    value ??= emptyString();
+
+    final uri = Uri.tryParse(value);
+
+    return (uri != null &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty);
+  }
 }
