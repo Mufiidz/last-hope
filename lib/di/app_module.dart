@@ -4,7 +4,6 @@ import 'package:injectable/injectable.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../base/base_storage.dart';
-import '../data/local/app_database.dart';
 import '../data/storage/in_memory_storage.dart';
 import '../data/storage/key_storage.dart';
 import '../data/storage/secure_storage.dart';
@@ -27,9 +26,6 @@ abstract class AppModule {
           allowList: SharedPrefKey.values.map((key) => key.name).toSet(),
         ),
       );
-
-  @singleton
-  AppDatabase get appDatabase => AppDatabase();
 
   @lazySingleton
   List<BaseStorage> getStorages(

@@ -1,4 +1,5 @@
 export 'base_cubit.dart';
+export 'base_dao.dart';
 export 'base_effect.dart';
 export 'base_exception.dart';
 export 'base_state.dart';
